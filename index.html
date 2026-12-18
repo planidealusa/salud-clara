@@ -23,9 +23,6 @@
   .card .ico { font-size: 28px; }
   .card h3 { font-size: 15.5px; margin: 8px 0 4px; }
   .card p { font-size: 12.5px; color: #5a7269; line-height: 1.4; }
-  .card.nueva { border-color: #0e7c66; border-width: 1.5px; }
-  .badge { display: inline-block; background: #0e7c66; color: #fff; font-size: 10px; font-weight: 800;
-           padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
   .screen { display: none; }
   .screen.active { display: block; }
   .back { background: none; border: none; color: #0e7c66; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 12px; }
@@ -35,20 +32,33 @@
   .item .top { display: flex; justify-content: space-between; align-items: baseline; }
   .item h4 { font-size: 15.5px; }
   .valor { font-weight: 700; font-size: 16px; }
-  .ok { color: #0e7c66; } .alto { color: #c2570b; }
+  .ok { color: #0e7c66; } .alto { color: #c2570b; } .bajo { color: #1d6fb8; }
   .item p { font-size: 13.5px; color: #41635a; line-height: 1.5; margin-top: 6px; }
   .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-top: 8px; }
-  .tag.ok { background: #e2f4ee; } .tag.alto { background: #fdeeda; }
+  .tag.ok { background: #e2f4ee; } .tag.alto { background: #fdeeda; } .tag.bajo { background: #e3effa; }
   .hora { font-size: 13px; font-weight: 700; color: #0e7c66; }
   .btn { display: block; width: 100%; background: #0e7c66; color: #fff; border: none; border-radius: 14px;
          padding: 15px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 14px; }
   .btn.wa { background: #25a35a; }
+  .btn.suave { background: #e2f4ee; color: #0a5c4c; }
   .fuente { font-size: 12px; color: #7b948b; margin-top: 14px; line-height: 1.5; }
   footer { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px;
            background: #fff; border-top: 1px solid #dcebe5; padding: 10px 16px; font-size: 12px; color: #5a7269; text-align: center; }
   .ejemplo { background: #eef4f2; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; color: #41635a; margin-bottom: 14px; }
   .fila { display: flex; justify-content: space-between; font-size: 14px; padding: 7px 0; border-bottom: 1px dashed #dcebe5; }
   .fila:last-child { border-bottom: none; font-weight: 800; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #0a5c4c; margin: 12px 0 5px; }
+  input, select, textarea { width: 100%; padding: 13px; border: 1.5px solid #cfe3db; border-radius: 12px; font-size: 16px; background: #fff; color: #17352e; }
+  .form { background: #fff; border: 1px solid #dcebe5; border-radius: 14px; padding: 6px 16px 16px; margin-bottom: 14px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed #dcebe5; font-size: 14.5px; }
+  .check:last-child { border-bottom: none; }
+  .check input { width: 22px; height: 22px; flex: none; margin-top: 1px; }
+  .check .fecha { display: block; font-size: 12.5px; color: #5a7269; }
+  .tarjeta { background: linear-gradient(135deg, #0a5c4c, #0e7c66); color: #fff; border-radius: 18px; padding: 20px; }
+  .tarjeta h3 { font-size: 18px; margin-bottom: 10px; }
+  .tarjeta p { font-size: 14.5px; line-height: 1.55; }
+  .tarjeta .lbl { opacity: .8; font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; }
+  .borrar { float: right; background: none; border: none; color: #c2570b; font-size: 13px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -56,237 +66,543 @@
   <header>
     <button class="lang" onclick="toggleLang()" id="langBtn">EN</button>
     <h1><img src="logo.png" alt="" style="width:38px;height:38px;border-radius:10px;vertical-align:-9px;margin-right:8px" onerror="this.remove()">Salud Clara</h1>
-    <p id="tagline">Tu salud, explicada en tu idioma.</p>
+    <p data-es="Tu salud, explicada en tu idioma." data-en="Your health, explained in your language.">Tu salud, explicada en tu idioma.</p>
   </header>
   <main>
     <!-- INICIO -->
     <section id="home" class="screen active">
-      <div class="aviso" id="aviso">⚠️ <b>Educación, no diagnóstico.</b> Salud Clara te ayuda a entender tu salud. No reemplaza a tu doctor. Si tienes una emergencia, llama al <b>911</b>.</div>
+      <div class="aviso" data-es="⚠️ <b>Educación, no diagnóstico.</b> Salud Clara te ayuda a entender tu salud. No reemplaza a tu doctor. Si tienes una emergencia, llama al <b>911</b>." data-en="⚠️ <b>Education, not diagnosis.</b> Salud Clara helps you understand your health. It does not replace your doctor. In an emergency, call <b>911</b>.">⚠️ <b>Educación, no diagnóstico.</b> Salud Clara te ayuda a entender tu salud. No reemplaza a tu doctor. Si tienes una emergencia, llama al <b>911</b>.</div>
 
-      <div class="seccion" id="s1">Entiende tu salud</div>
+      <div class="seccion" data-es="Entiende tu salud" data-en="Understand your health">Entiende tu salud</div>
       <div class="grid">
-        <button class="card" onclick="go('labs')"><div class="ico">🧪</div><h3 id="c1t">Mis laboratorios</h3><p id="c1p">Tus resultados explicados en palabras simples.</p></button>
-        <button class="card" onclick="go('meds')"><div class="ico">💊</div><h3 id="c2t">Mis medicamentos</h3><p id="c2p">Cada pastilla: para qué es y a qué hora.</p></button>
-        <button class="card" onclick="go('cita')"><div class="ico">🗓️</div><h3 id="c3t">Prepara tu cita</h3><p id="c3p">Las preguntas clave para tu doctor.</p></button>
-        <button class="card" onclick="go('glosario')"><div class="ico">📖</div><h3 id="c4t">Glosario simple</h3><p id="c4p">Palabras médicas sin tecnicismos.</p></button>
+        <button class="card" onclick="go('labs')"><div class="ico">🧪</div><h3 data-es="Mis laboratorios" data-en="My lab results">Mis laboratorios</h3><p data-es="Escribe tus valores y te los explicamos." data-en="Enter your values and we explain them.">Escribe tus valores y te los explicamos.</p></button>
+        <button class="card" onclick="go('meds')"><div class="ico">💊</div><h3 data-es="Mis medicamentos" data-en="My medications">Mis medicamentos</h3><p data-es="Cada pastilla: para qué es y a qué hora." data-en="Each pill: what it is for and when.">Cada pastilla: para qué es y a qué hora.</p></button>
+        <button class="card" onclick="go('cita')"><div class="ico">🗓️</div><h3 data-es="Prepara tu cita" data-en="Prepare your visit">Prepara tu cita</h3><p data-es="Síntomas, preguntas y resumen para el doctor." data-en="Symptoms, questions and a summary for your doctor.">Síntomas, preguntas y resumen para el doctor.</p></button>
+        <button class="card" onclick="go('despues')"><div class="ico">📌</div><h3 data-es="Después de la cita" data-en="After your visit">Después de la cita</h3><p data-es="Lo que te dijeron, en pasos con fechas." data-en="What they told you, as steps with dates.">Lo que te dijeron, en pasos con fechas.</p></button>
+        <button class="card" onclick="go('glosario')"><div class="ico">📖</div><h3 data-es="Glosario simple" data-en="Simple glossary">Glosario simple</h3><p data-es="Palabras médicas sin tecnicismos." data-en="Medical words without jargon.">Palabras médicas sin tecnicismos.</p></button>
+        <button class="card" onclick="go('tarjeta')"><div class="ico">🆘</div><h3 data-es="Tarjeta de emergencia" data-en="Emergency card">Tarjeta de emergencia</h3><p data-es="Bilingüe, lista para mostrar en urgencias." data-en="Bilingual, ready to show in the ER.">Bilingüe, lista para mostrar en urgencias.</p></button>
       </div>
 
-      <div class="seccion" id="s2">Tu salud y tu seguro</div>
+      <div class="seccion" data-es="Tu salud y tu seguro" data-en="Your health and your insurance">Tu salud y tu seguro</div>
       <div class="grid">
-        <button class="card nueva" onclick="go('factura')"><div class="ico">🧾</div><h3 id="c5t">¿Esto lo cubre mi plan?<span class="badge">NUEVO</span></h3><p id="c5p">Tu factura y tu EOB, explicados con tus números.</p></button>
-        <button class="card nueva" onclick="go('prevencion')"><div class="ico">✅</div><h3 id="c6t">Prevención ya pagada<span class="badge">NUEVO</span></h3><p id="c6p">Chequeos y vacunas que tu plan cubre sin costo.</p></button>
-        <button class="card nueva" onclick="go('donde')"><div class="ico">🧭</div><h3 id="c7t">¿A dónde voy?<span class="badge">NUEVO</span></h3><p id="c7p">Emergencias, urgencias, telemedicina o tu clínica.</p></button>
-        <button class="card nueva" onclick="go('derechos')"><div class="ico">⚖️</div><h3 id="c8t">Conoce tus derechos<span class="badge">NUEVO</span></h3><p id="c8p">Intérprete gratis y más derechos que casi nadie conoce.</p></button>
+        <button class="card" onclick="go('factura')"><div class="ico">🧾</div><h3 data-es="¿Esto lo cubre mi plan?" data-en="Does my plan cover this?">¿Esto lo cubre mi plan?</h3><p data-es="Tu factura y tu EOB, explicados con tus números." data-en="Your bill and EOB, explained with your numbers.">Tu factura y tu EOB, explicados con tus números.</p></button>
+        <button class="card" onclick="go('prevencion')"><div class="ico">✅</div><h3 data-es="Prevención ya pagada" data-en="Prevention already paid">Prevención ya pagada</h3><p data-es="Chequeos que tu plan cubre sin costo, según tu edad." data-en="Checkups your plan covers at no cost, by your age.">Chequeos que tu plan cubre sin costo, según tu edad.</p></button>
+        <button class="card" onclick="go('donde')"><div class="ico">🧭</div><h3 data-es="¿A dónde voy?" data-en="Where do I go?">¿A dónde voy?</h3><p data-es="Emergencias, urgencias, telemedicina o tu clínica." data-en="Emergency, urgent care, telehealth or your clinic.">Emergencias, urgencias, telemedicina o tu clínica.</p></button>
+        <button class="card" onclick="go('baratas')"><div class="ico">🏷️</div><h3 data-es="Medicinas más baratas" data-en="Cheaper medications">Medicinas más baratas</h3><p data-es="Niveles del formulario y genéricos." data-en="Formulary tiers and generics.">Niveles del formulario y genéricos.</p></button>
+        <button class="card" onclick="go('derechos')"><div class="ico">⚖️</div><h3 data-es="Conoce tus derechos" data-en="Know your rights">Conoce tus derechos</h3><p data-es="Intérprete gratis y más derechos que casi nadie conoce." data-en="Free interpreter and other rights few people know.">Intérprete gratis y más derechos que casi nadie conoce.</p></button>
+        <button class="card" onclick="go('revision')"><div class="ico">🔄</div><h3 data-es="Revisión anual" data-en="Annual review">Revisión anual</h3><p data-es="Cómo usaste tu plan este año." data-en="How you used your plan this year.">Cómo usaste tu plan este año.</p></button>
       </div>
 
-      <div class="seccion" id="s3">Para ti y tu familia</div>
+      <div class="seccion" data-es="Para ti y tu familia" data-en="For you and your family">Para ti y tu familia</div>
       <div class="grid">
-        <button class="card nueva" onclick="go('cuidador')"><div class="ico">👨‍👩‍👧</div><h3 id="c9t">Modo cuidador<span class="badge">NUEVO</span></h3><p id="c9p">Acompaña a tus padres: medicamentos, citas y pasos.</p></button>
-        <button class="card nueva" onclick="go('whatsapp')"><div class="ico">🎙️</div><h3 id="c10t">Voz y WhatsApp<span class="badge">NUEVO</span></h3><p id="c10p">Manda una nota de voz o una foto. Te respondemos en audio.</p></button>
+        <button class="card" onclick="go('cuidador')"><div class="ico">👨‍👩‍👧</div><h3 data-es="Modo cuidador" data-en="Caregiver mode">Modo cuidador</h3><p data-es="Acompaña a tus padres: medicamentos, citas y pasos." data-en="Help your parents: medications, visits and steps.">Acompaña a tus padres: medicamentos, citas y pasos.</p></button>
+        <button class="card" onclick="go('whatsapp')"><div class="ico">🎙️</div><h3 data-es="Voz y WhatsApp" data-en="Voice and WhatsApp">Voz y WhatsApp</h3><p data-es="Nota de voz o foto. Te respondemos en audio." data-en="Voice note or photo. We reply by audio.">Nota de voz o foto. Te respondemos en audio.</p></button>
       </div>
 
-      <p class="fuente" id="fuenteHome">Fuentes oficiales: MedlinePlus (NIH), CDC y FDA. Prototipo v2 con datos de ejemplo.</p>
+      <p class="fuente" data-es="Fuentes oficiales: MedlinePlus (NIH), CDC y FDA. Tus datos se guardan solo en tu teléfono." data-en="Official sources: MedlinePlus (NIH), CDC and FDA. Your data stays only on your phone.">Fuentes oficiales: MedlinePlus (NIH), CDC y FDA. Tus datos se guardan solo en tu teléfono.</p>
     </section>
 
     <!-- LABORATORIOS -->
     <section id="labs" class="screen">
-      <button class="back" onclick="go('home')">← Volver</button>
-      <h2>🧪 Mis laboratorios</h2>
-      <p class="sub">Sube una foto de tus resultados o escríbelos. Te explicamos cada valor.</p>
-      <div class="ejemplo">Ejemplo de cómo se vería:</div>
-      <div class="item">
-        <div class="top"><h4>Glucosa (azúcar en sangre)</h4><span class="valor alto">118 mg/dL</span></div>
-        <span class="tag alto">UN POCO ALTA</span>
-        <p>Es el azúcar en tu sangre en ayunas. Lo normal es menos de 100. Entre 100 y 125 se llama «prediabetes»: una señal de aviso, no una sentencia. Con comida, movimiento y seguimiento, muchas personas lo revierten.</p>
-        <p><b>Pregúntale a tu doctor:</b> «¿Necesito repetir la prueba? ¿Qué cambios me recomienda primero?»</p>
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>🧪 <span data-es="Mis laboratorios" data-en="My lab results">Mis laboratorios</span></h2>
+      <p class="sub" data-es="Escribe un valor de tus resultados y te lo explicamos en palabras simples, con la pregunta para tu doctor." data-en="Enter a value from your results and we explain it in simple words, with the question for your doctor.">Escribe un valor de tus resultados y te lo explicamos en palabras simples, con la pregunta para tu doctor.</p>
+      <div class="form">
+        <label data-es="¿Qué valor quieres entender?" data-en="Which value do you want to understand?">¿Qué valor quieres entender?</label>
+        <select id="labTipo">
+          <option value="glucosa">Glucosa / Glucose (mg/dL)</option>
+          <option value="a1c">A1C (%)</option>
+          <option value="colesterol">Colesterol total / Total cholesterol (mg/dL)</option>
+          <option value="ldl">LDL (mg/dL)</option>
+          <option value="hdl">HDL (mg/dL)</option>
+          <option value="trig">Triglicéridos / Triglycerides (mg/dL)</option>
+          <option value="presionS">Presión sistólica / Systolic BP</option>
+          <option value="presionD">Presión diastólica / Diastolic BP</option>
+        </select>
+        <label data-es="Tu valor" data-en="Your value">Tu valor</label>
+        <input id="labValor" type="number" inputmode="decimal" placeholder="118">
+        <button class="btn" onclick="explicarLab()" data-es="Explicármelo" data-en="Explain it to me">Explicármelo</button>
       </div>
-      <div class="item">
-        <div class="top"><h4>Colesterol total</h4><span class="valor ok">182 mg/dL</span></div>
-        <span class="tag ok">EN RANGO</span>
-        <p>Es la grasa que circula en tu sangre. Menos de 200 se considera deseable. El tuyo está bien; sigue con tus chequeos anuales.</p>
-      </div>
-      <button class="btn">📷 Subir foto de mis resultados</button>
-      <p class="fuente">Explicaciones basadas en MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.). Educación general, no un diagnóstico de tu caso.</p>
+      <div id="labResultado"></div>
+      <div id="labHistorial"></div>
+      <p class="fuente" data-es="Rangos generales de MedlinePlus (Biblioteca Nacional de Medicina). Educación general, no un diagnóstico de tu caso. Tu doctor conoce tu historia completa." data-en="General ranges from MedlinePlus (National Library of Medicine). General education, not a diagnosis of your case. Your doctor knows your full history.">Rangos generales de MedlinePlus (Biblioteca Nacional de Medicina). Educación general, no un diagnóstico de tu caso. Tu doctor conoce tu historia completa.</p>
     </section>
 
     <!-- MEDICAMENTOS -->
     <section id="meds" class="screen">
-      <button class="back" onclick="go('home')">← Volver</button>
-      <h2>💊 Mis medicamentos</h2>
-      <p class="sub">Cada pastilla clara: para qué es, cuándo tomarla y recordatorios.</p>
-      <div class="ejemplo">Ejemplo de cómo se vería:</div>
-      <div class="item">
-        <div class="top"><h4>Metformina 500 mg</h4><span class="hora">8:00 a.m. · 8:00 p.m.</span></div>
-        <p><b>Para qué:</b> ayuda a controlar el azúcar en sangre. Se toma con comida para cuidar el estómago.</p>
-        <p><b>Si se te olvida una dosis:</b> revisa la etiqueta de tu medicamento o pregunta a tu farmacia. Nunca tomes doble.</p>
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>💊 <span data-es="Mis medicamentos" data-en="My medications">Mis medicamentos</span></h2>
+      <p class="sub" data-es="Tu lista clara: para qué es cada pastilla y a qué hora. Se guarda solo en tu teléfono." data-en="Your clear list: what each pill is for and when. Saved only on your phone.">Tu lista clara: para qué es cada pastilla y a qué hora. Se guarda solo en tu teléfono.</p>
+      <div id="medLista"></div>
+      <div class="form">
+        <label data-es="Nombre del medicamento" data-en="Medication name">Nombre del medicamento</label>
+        <input id="medNombre" placeholder="Metformina 500 mg">
+        <label data-es="¿Para qué es? (si lo sabes)" data-en="What is it for? (if you know)">¿Para qué es? (si lo sabes)</label>
+        <input id="medPara" placeholder="Controlar el azúcar / Control blood sugar">
+        <label data-es="Horario" data-en="Schedule">Horario</label>
+        <input id="medHora" placeholder="8:00 a.m. · 8:00 p.m.">
+        <button class="btn" onclick="agregarMed()" data-es="➕ Agregar medicamento" data-en="➕ Add medication">➕ Agregar medicamento</button>
       </div>
-      <div class="item">
-        <div class="top"><h4>Lisinopril 10 mg</h4><span class="hora">8:00 a.m.</span></div>
-        <p><b>Para qué:</b> baja la presión arterial y protege el corazón y los riñones.</p>
-        <p><b>Ojo:</b> puede dar tos seca en algunas personas. Si te pasa, coméntalo en tu cita; no lo suspendas por tu cuenta.</p>
-      </div>
-      <button class="btn">➕ Agregar medicamento</button>
-      <p class="fuente">Nunca cambies ni suspendas un medicamento sin hablar con tu doctor o farmacéutico.</p>
+      <div class="item"><p data-es="<b>Si se te olvida una dosis:</b> revisa la etiqueta de tu medicamento o pregunta a tu farmacia. Nunca tomes doble. Y nunca cambies ni suspendas un medicamento sin hablar con tu doctor." data-en="<b>If you miss a dose:</b> check your medication label or ask your pharmacy. Never take a double dose. And never change or stop a medication without talking to your doctor."><b>Si se te olvida una dosis:</b> revisa la etiqueta de tu medicamento o pregunta a tu farmacia. Nunca tomes doble. Y nunca cambies ni suspendas un medicamento sin hablar con tu doctor.</p></div>
     </section>
 
     <!-- CITA -->
     <section id="cita" class="screen">
-      <button class="back" onclick="go('home')">← Volver</button>
-      <h2>🗓️ Prepara tu cita</h2>
-      <p class="sub">Anota tus síntomas durante la semana y llega con tus preguntas listas.</p>
-      <div class="ejemplo">Ejemplo de preguntas generadas para ti:</div>
-      <div class="item"><p>1. Mi glucosa salió 118. ¿Es prediabetes? ¿Qué hago primero?</p></div>
-      <div class="item"><p>2. La metformina me cae pesada. ¿Hay otra forma de tomarla?</p></div>
-      <div class="item"><p>3. ¿Qué chequeos me tocan este año según mi edad?</p></div>
-      <div class="item"><p>4. ¿Cuándo debo volver y qué análisis traigo?</p></div>
-      <button class="btn">📋 Crear resumen para mostrar al doctor</button>
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>🗓️ <span data-es="Prepara tu cita" data-en="Prepare your visit">Prepara tu cita</span></h2>
+      <p class="sub" data-es="Anota tus síntomas y tus preguntas. Llega listo: en 10 minutos de consulta, esto vale oro." data-en="Write down your symptoms and questions. Arrive ready: in a 10-minute visit, this is gold.">Anota tus síntomas y tus preguntas. Llega listo: en 10 minutos de consulta, esto vale oro.</p>
+      <div class="form">
+        <label data-es="Síntoma o pregunta" data-en="Symptom or question">Síntoma o pregunta</label>
+        <input id="citaTexto" placeholder="Me duele la rodilla al subir escaleras">
+        <button class="btn" onclick="agregarCita()" data-es="➕ Agregar a mi lista" data-en="➕ Add to my list">➕ Agregar a mi lista</button>
+      </div>
+      <div id="citaLista"></div>
+      <div class="item"><h4 data-es="Preguntas que casi siempre ayudan" data-en="Questions that almost always help">Preguntas que casi siempre ayudan</h4>
+        <p data-es="1. ¿Qué chequeos me tocan este año según mi edad?<br>2. ¿Este medicamento tiene genérico más barato?<br>3. ¿Cuándo debo volver y qué análisis traigo?<br>4. ¿Qué señales me deben hacer llamar antes?" data-en="1. What checkups do I need this year for my age?<br>2. Does this medication have a cheaper generic?<br>3. When should I come back and what tests should I bring?<br>4. What warning signs should make me call sooner?">1. ¿Qué chequeos me tocan este año según mi edad?<br>2. ¿Este medicamento tiene genérico más barato?<br>3. ¿Cuándo debo volver y qué análisis traigo?<br>4. ¿Qué señales me deben hacer llamar antes?</p></div>
+      <button class="btn suave" onclick="resumenCita()" data-es="📋 Ver resumen para mostrar al doctor" data-en="📋 See summary to show my doctor">📋 Ver resumen para mostrar al doctor</button>
+      <div id="citaResumen"></div>
+    </section>
+
+    <!-- DESPUÉS DE LA CITA -->
+    <section id="despues" class="screen">
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>📌 <span data-es="Después de la cita" data-en="After your visit">Después de la cita</span></h2>
+      <p class="sub" data-es="Lo que te dijo el doctor, convertido en pasos simples con fechas. Marca cada paso al hacerlo." data-en="What the doctor told you, turned into simple steps with dates. Check each step as you do it.">Lo que te dijo el doctor, convertido en pasos simples con fechas. Marca cada paso al hacerlo.</p>
+      <div class="form">
+        <label data-es="Paso pendiente" data-en="Pending step">Paso pendiente</label>
+        <input id="pasoTexto" placeholder="Hacerme el análisis A1C / Get my A1C test">
+        <label data-es="Fecha" data-en="Date">Fecha</label>
+        <input id="pasoFecha" type="date">
+        <button class="btn" onclick="agregarPaso()" data-es="➕ Agregar paso" data-en="➕ Add step">➕ Agregar paso</button>
+      </div>
+      <div class="item" id="pasoLista"></div>
     </section>
 
     <!-- GLOSARIO -->
     <section id="glosario" class="screen">
-      <button class="back" onclick="go('home')">← Volver</button>
-      <h2>📖 Glosario simple</h2>
-      <p class="sub">Las palabras de tus cartas y resultados, sin tecnicismos.</p>
-      <div class="item"><h4>Prediabetes</h4><p>El azúcar en sangre está más alta de lo normal, pero aún no es diabetes. Es una señal de aviso a tiempo.</p></div>
-      <div class="item"><h4>EOB (Explanation of Benefits)</h4><p>El papel que te manda el seguro explicando qué pagó y qué te toca a ti. <b>No es una factura.</b></p></div>
-      <div class="item"><h4>Deducible</h4><p>Lo que pagas tú primero cada año antes de que el seguro empiece a compartir el costo.</p></div>
-      <div class="item"><h4>Referido (referral)</h4><p>Cuando tu doctor te envía con un especialista. Algunos planes lo exigen para cubrir la visita.</p></div>
-      <p class="fuente">Definiciones basadas en MedlinePlus (NIH) y HealthCare.gov.</p>
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>📖 <span data-es="Glosario simple" data-en="Simple glossary">Glosario simple</span></h2>
+      <p class="sub" data-es="Busca la palabra que viste en tu carta, resultado o receta." data-en="Search the word you saw in your letter, result or prescription.">Busca la palabra que viste en tu carta, resultado o receta.</p>
+      <input id="glosBuscar" oninput="filtrarGlosario()" placeholder="🔎 EOB, deducible, prediabetes…">
+      <div style="height:14px"></div>
+      <div id="glosLista"></div>
+      <p class="fuente" data-es="Definiciones basadas en MedlinePlus (NIH) y HealthCare.gov." data-en="Definitions based on MedlinePlus (NIH) and HealthCare.gov.">Definiciones basadas en MedlinePlus (NIH) y HealthCare.gov.</p>
+    </section>
+
+    <!-- TARJETA DE EMERGENCIA -->
+    <section id="tarjeta" class="screen">
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>🆘 <span data-es="Tarjeta de emergencia" data-en="Emergency card">Tarjeta de emergencia</span></h2>
+      <p class="sub" data-es="Bilingüe y lista para mostrar en urgencias, aunque no puedas hablar. Se guarda solo en tu teléfono." data-en="Bilingual and ready to show in the ER, even if you cannot speak. Saved only on your phone.">Bilingüe y lista para mostrar en urgencias, aunque no puedas hablar. Se guarda solo en tu teléfono.</p>
+      <div class="form">
+        <label data-es="Tu nombre" data-en="Your name">Tu nombre</label>
+        <input id="tjNombre" placeholder="María González">
+        <label data-es="Alergias" data-en="Allergies">Alergias</label>
+        <input id="tjAlergias" placeholder="Penicilina / Penicillin">
+        <label data-es="Condiciones importantes" data-en="Important conditions">Condiciones importantes</label>
+        <input id="tjCond" placeholder="Diabetes, presión alta / High blood pressure">
+        <label data-es="Contacto de emergencia (nombre y teléfono)" data-en="Emergency contact (name and phone)">Contacto de emergencia (nombre y teléfono)</label>
+        <input id="tjContacto" placeholder="Ana González · 813-555-0100">
+        <button class="btn" onclick="guardarTarjeta()" data-es="Guardar mi tarjeta" data-en="Save my card">Guardar mi tarjeta</button>
+      </div>
+      <div id="tjVista"></div>
     </section>
 
     <!-- FACTURA / EOB -->
     <section id="factura" class="screen">
-      <button class="back" onclick="go('home')">← Volver</button>
-      <h2>🧾 ¿Esto lo cubre mi plan?</h2>
-      <p class="sub">Sube una foto de tu factura o de tu EOB y te lo explicamos con tus números, línea por línea.</p>
-      <div class="ejemplo">Ejemplo de cómo se vería:</div>
-      <div class="item">
-        <h4>Visita a urgencias (urgent care) — 2 dic</h4>
-        <div class="fila"><span>La clínica cobró</span><span>$240</span></div>
-        <div class="fila"><span>Tu plan negoció y pagó</span><span>−$165</span></div>
-        <div class="fila"><span>Tu copago de urgencias</span><span>$75</span></div>
-        <div class="fila"><span>Lo que debes tú</span><span>$75</span></div>
-        <p>Esto es normal: tu plan tiene copago fijo de $75 para urgencias. <b>Si te llega una factura por más de $75 por esta visita, no la pagues todavía</b> — puede ser un error, y te ayudamos a revisarla.</p>
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>🧾 <span data-es="¿Esto lo cubre mi plan?" data-en="Does my plan cover this?">¿Esto lo cubre mi plan?</span></h2>
+      <p class="sub" data-es="Entiende tu factura y tu EOB línea por línea, con tus números." data-en="Understand your bill and your EOB line by line, with your numbers.">Entiende tu factura y tu EOB línea por línea, con tus números.</p>
+      <div class="form">
+        <label data-es="Lo que cobró el proveedor ($)" data-en="What the provider charged ($)">Lo que cobró el proveedor ($)</label>
+        <input id="fcCobro" type="number" inputmode="decimal" placeholder="240">
+        <label data-es="Lo que pagó tu plan ($)" data-en="What your plan paid ($)">Lo que pagó tu plan ($)</label>
+        <input id="fcPlan" type="number" inputmode="decimal" placeholder="165">
+        <label data-es="Lo que dice que debes tú ($)" data-en="What it says you owe ($)">Lo que dice que debes tú ($)</label>
+        <input id="fcDebo" type="number" inputmode="decimal" placeholder="75">
+        <button class="btn" onclick="explicarFactura()" data-es="Explicármelo" data-en="Explain it to me">Explicármelo</button>
       </div>
-      <button class="btn">📷 Subir foto de mi factura o EOB</button>
-      <p class="fuente">Explicación educativa según los datos de tu plan. Ante una duda de cobro, confirma con tu aseguradora.</p>
+      <div id="fcResultado"></div>
+      <div class="item"><h4 data-es="Primero, lo esencial" data-en="First, the essentials">Primero, lo esencial</h4>
+        <p data-es="<b>El EOB no es una factura.</b> Es el papel del seguro que explica qué pagó. La factura llega del proveedor. Compara ambos: si la factura te cobra más de lo que el EOB dice que debes, <b>no pagues todavía</b> — puede ser un error, y puedes llamar a tu aseguradora para revisarlo." data-en="<b>The EOB is not a bill.</b> It is the insurer's paper explaining what it paid. The bill comes from the provider. Compare both: if the bill charges more than the EOB says you owe, <b>do not pay yet</b> — it may be an error, and you can call your insurer to review it."><b>El EOB no es una factura.</b> Es el papel del seguro que explica qué pagó. La factura llega del proveedor. Compara ambos: si la factura te cobra más de lo que el EOB dice que debes, <b>no pagues todavía</b> — puede ser un error, y puedes llamar a tu aseguradora para revisarlo.</p></div>
     </section>
 
     <!-- PREVENCIÓN -->
     <section id="prevencion" class="screen">
-      <button class="back" onclick="go('home')">← Volver</button>
-      <h2>✅ Prevención ya pagada</h2>
-      <p class="sub">Estos chequeos tu plan los cubre sin costo para ti. Ya los pagaste con tu prima: úsalos.</p>
-      <div class="ejemplo">Ejemplo según tu edad y tu plan:</div>
-      <div class="item"><div class="top"><h4>Chequeo anual (visita preventiva)</h4><span class="valor ok">$0</span></div><p>Una vez al año con tu doctor primario. Incluye presión, peso y conversación de riesgos.</p></div>
-      <div class="item"><div class="top"><h4>Prueba de diabetes (A1C)</h4><span class="valor ok">$0</span></div><p>Con tu glucosa en 118, esta prueba te toca. Pídela en tu chequeo anual.</p></div>
-      <div class="item"><div class="top"><h4>Vacuna contra la gripe</h4><span class="valor ok">$0</span></div><p>En tu farmacia o clínica, sin cita en la mayoría de los lugares.</p></div>
-      <div class="item"><div class="top"><h4>Colonoscopy (desde los 45)</h4><span class="valor ok">$0</span></div><p>Detecta cáncer de colon a tiempo. Pregunta en tu próxima cita cuándo te toca.</p></div>
-      <p class="fuente">Cobertura preventiva según la Ley de Cuidado de Salud (ACA) y tu plan. Confirma tu red de proveedores.</p>
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>✅ <span data-es="Prevención ya pagada" data-en="Prevention already paid">Prevención ya pagada</span></h2>
+      <p class="sub" data-es="Chequeos que los planes del Mercado cubren sin costo. Ya los pagaste con tu prima: úsalos." data-en="Checkups Marketplace plans cover at no cost. You already paid for them with your premium: use them.">Chequeos que los planes del Mercado cubren sin costo. Ya los pagaste con tu prima: úsalos.</p>
+      <div class="form">
+        <label data-es="Tu edad" data-en="Your age">Tu edad</label>
+        <input id="pvEdad" type="number" inputmode="numeric" placeholder="52">
+        <label data-es="Sexo" data-en="Sex">Sexo</label>
+        <select id="pvSexo"><option value="f" data-es="Mujer" data-en="Female">Mujer</option><option value="m" data-es="Hombre" data-en="Male">Hombre</option></select>
+        <button class="btn" onclick="verPrevencion()" data-es="Ver mis chequeos sin costo" data-en="See my no-cost checkups">Ver mis chequeos sin costo</button>
+      </div>
+      <div id="pvResultado"></div>
+      <p class="fuente" data-es="Cobertura preventiva según la Ley de Cuidado de Salud (ACA), con proveedores de tu red. Confirma tu red y tu plan." data-en="Preventive coverage under the Affordable Care Act (ACA), with in-network providers. Confirm your network and plan.">Cobertura preventiva según la Ley de Cuidado de Salud (ACA), con proveedores de tu red. Confirma tu red y tu plan.</p>
     </section>
 
     <!-- ¿A DÓNDE VOY? -->
     <section id="donde" class="screen">
-      <button class="back" onclick="go('home')">← Volver</button>
-      <h2>🧭 ¿A dónde voy?</h2>
-      <p class="sub">Escoger bien te ahorra dinero y sustos. Esto no es consejo médico: es orientación general.</p>
-      <div class="item"><h4>🚨 Emergencias — llama al 911</h4><p>Dolor o presión en el pecho, dificultad para respirar, signos de derrame (cara caída, brazo débil, habla rara), sangrado fuerte, desmayo. <b>No manejes tú: llama al 911.</b></p></div>
-      <div class="item"><h4>🏥 Urgencias (urgent care)</h4><p>Fiebre alta, infección de oído o garganta, cortada pequeña, torcedura. Más rápido y más barato que emergencias.</p></div>
-      <div class="item"><h4>📱 Telemedicina</h4><p>Resfriado, alergias, renovar una receta, preguntas rápidas. Desde tu casa, a veces $0 con tu plan.</p></div>
-      <div class="item"><h4>🩺 Tu clínica (doctor primario)</h4><p>Chequeos, resultados, síntomas que llevan días, todo lo que no es urgente. Es quien mejor te conoce.</p></div>
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>🧭 <span data-es="¿A dónde voy?" data-en="Where do I go?">¿A dónde voy?</span></h2>
+      <p class="sub" data-es="Escoger bien te ahorra dinero y sustos. Orientación general, no consejo médico." data-en="Choosing well saves you money and scares. General guidance, not medical advice.">Escoger bien te ahorra dinero y sustos. Orientación general, no consejo médico.</p>
+      <div class="item"><h4 data-es="🚨 Emergencias — llama al 911" data-en="🚨 Emergency — call 911">🚨 Emergencias — llama al 911</h4><p data-es="Dolor o presión en el pecho, dificultad para respirar, signos de derrame (cara caída, brazo débil, habla rara), sangrado fuerte, desmayo. <b>No manejes tú: llama al 911.</b>" data-en="Chest pain or pressure, trouble breathing, stroke signs (face drooping, arm weakness, speech difficulty), heavy bleeding, fainting. <b>Do not drive yourself: call 911.</b>">Dolor o presión en el pecho, dificultad para respirar, signos de derrame (cara caída, brazo débil, habla rara), sangrado fuerte, desmayo. <b>No manejes tú: llama al 911.</b></p></div>
+      <div class="item"><h4 data-es="🏥 Urgencias (urgent care)" data-en="🏥 Urgent care">🏥 Urgencias (urgent care)</h4><p data-es="Fiebre alta, infección de oído o garganta, cortada pequeña, torcedura. Más rápido y más barato que emergencias." data-en="High fever, ear or throat infection, small cut, sprain. Faster and cheaper than the ER.">Fiebre alta, infección de oído o garganta, cortada pequeña, torcedura. Más rápido y más barato que emergencias.</p></div>
+      <div class="item"><h4 data-es="📱 Telemedicina" data-en="📱 Telehealth">📱 Telemedicina</h4><p data-es="Resfriado, alergias, renovar una receta, preguntas rápidas. Desde tu casa, a veces $0 con tu plan." data-en="Cold, allergies, prescription refill, quick questions. From home, sometimes $0 with your plan.">Resfriado, alergias, renovar una receta, preguntas rápidas. Desde tu casa, a veces $0 con tu plan.</p></div>
+      <div class="item"><h4 data-es="🩺 Tu clínica (doctor primario)" data-en="🩺 Your clinic (primary doctor)">🩺 Tu clínica (doctor primario)</h4><p data-es="Chequeos, resultados, síntomas que llevan días, todo lo que no es urgente. Es quien mejor te conoce." data-en="Checkups, results, symptoms lasting days, anything not urgent. They know you best.">Chequeos, resultados, síntomas que llevan días, todo lo que no es urgente. Es quien mejor te conoce.</p></div>
+    </section>
+
+    <!-- MEDICINAS MÁS BARATAS -->
+    <section id="baratas" class="screen">
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>🏷️ <span data-es="Medicinas más baratas" data-en="Cheaper medications">Medicinas más baratas</span></h2>
+      <p class="sub" data-es="El mismo medicamento puede costar $10 o $150 según el nivel y la farmacia. Esto debes saber." data-en="The same medication can cost $10 or $150 depending on the tier and pharmacy. Here is what to know.">El mismo medicamento puede costar $10 o $150 según el nivel y la farmacia. Esto debes saber.</p>
+      <div class="item"><h4 data-es="Los niveles (tiers) del formulario" data-en="Formulary tiers">Los niveles (tiers) del formulario</h4>
+        <p data-es="<b>Nivel 1:</b> genéricos baratos, copago bajo.<br><b>Nivel 2:</b> genéricos preferidos o marcas comunes.<br><b>Nivel 3:</b> marcas más caras, copago alto.<br><b>Nivel 4/5:</b> medicamentos especiales, lo más caro.<br>Antes de recoger tu receta, pregunta en qué nivel está." data-en="<b>Tier 1:</b> low-cost generics, low copay.<br><b>Tier 2:</b> preferred generics or common brands.<br><b>Tier 3:</b> pricier brands, high copay.<br><b>Tier 4/5:</b> specialty drugs, the most expensive.<br>Before picking up your prescription, ask which tier it is on."><b>Nivel 1:</b> genéricos baratos, copago bajo.<br><b>Nivel 2:</b> genéricos preferidos o marcas comunes.<br><b>Nivel 3:</b> marcas más caras, copago alto.<br><b>Nivel 4/5:</b> medicamentos especiales, lo más caro.<br>Antes de recoger tu receta, pregunta en qué nivel está.</p></div>
+      <div class="item"><h4 data-es="Preguntas que ahorran dinero" data-en="Questions that save money">Preguntas que ahorran dinero</h4>
+        <p data-es="• «¿Hay un genérico de esta medicina?»<br>• «¿Cuánto cuesta con mi plan y cuánto sin plan?»<br>• «¿Me conviene el suministro de 90 días?»<br>• Al doctor: «¿Hay una opción en nivel 1 que funcione igual para mí?»" data-en="• “Is there a generic for this medication?”<br>• “How much is it with my plan, and without?”<br>• “Is a 90-day supply better for me?”<br>• To your doctor: “Is there a tier 1 option that works the same for me?”">• «¿Hay un genérico de esta medicina?»<br>• «¿Cuánto cuesta con mi plan y cuánto sin plan?»<br>• «¿Me conviene el suministro de 90 días?»<br>• Al doctor: «¿Hay una opción en nivel 1 que funcione igual para mí?»</p></div>
+      <div class="item"><p data-es="⚠️ Nunca dejes de tomar un medicamento por el precio sin decirle a tu doctor. Casi siempre hay una alternativa." data-en="⚠️ Never stop a medication because of price without telling your doctor. There is almost always an alternative.">⚠️ Nunca dejes de tomar un medicamento por el precio sin decirle a tu doctor. Casi siempre hay una alternativa.</p></div>
     </section>
 
     <!-- DERECHOS -->
     <section id="derechos" class="screen">
-      <button class="back" onclick="go('home')">← Volver</button>
-      <h2>⚖️ Conoce tus derechos</h2>
-      <p class="sub">Derechos que ya tienes y que casi nadie te explica.</p>
-      <div class="item"><h4>🗣️ Intérprete gratis</h4><p>La clínica y el hospital <b>deben darte un intérprete sin costo</b>. No tienes que llevar uno, pagarlo ni depender de un hijo o familiar. Pídelo al hacer la cita: <i>«I need a Spanish interpreter, please.»</i></p></div>
-      <div class="item"><h4>📄 Tus resultados son tuyos</h4><p>Puedes pedir copia de tus análisis y tu historial médico. Nadie te lo puede negar por deber dinero.</p></div>
-      <div class="item"><h4>🧾 Factura sorpresa</h4><p>Si fuiste a un hospital de tu red, en muchos casos no te pueden cobrar de más por un doctor fuera de red que te atendió allí. Si te pasa, pregunta antes de pagar.</p></div>
-      <div class="item"><h4>🔒 Tu información es privada</h4><p>Tu información de salud no se comparte sin tu permiso, salvo excepciones que marca la ley.</p></div>
-      <p class="fuente">Información general basada en HHS y la Sección 1557 de la ACA. No es asesoría legal.</p>
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>⚖️ <span data-es="Conoce tus derechos" data-en="Know your rights">Conoce tus derechos</span></h2>
+      <p class="sub" data-es="Derechos que ya tienes y que casi nadie te explica." data-en="Rights you already have that almost nobody explains.">Derechos que ya tienes y que casi nadie te explica.</p>
+      <div class="item"><h4 data-es="🗣️ Intérprete gratis" data-en="🗣️ Free interpreter">🗣️ Intérprete gratis</h4><p data-es="La clínica y el hospital <b>deben darte un intérprete sin costo</b>. No tienes que llevar uno, pagarlo ni depender de un hijo o familiar. Pídelo al hacer la cita: <i>«I need a Spanish interpreter, please.»</i>" data-en="The clinic and hospital <b>must provide an interpreter at no cost</b>. You do not have to bring one, pay for one, or rely on a child or relative. Ask when booking: <i>“I need a Spanish interpreter, please.”</i>">La clínica y el hospital <b>deben darte un intérprete sin costo</b>. No tienes que llevar uno, pagarlo ni depender de un hijo o familiar. Pídelo al hacer la cita: <i>«I need a Spanish interpreter, please.»</i></p></div>
+      <div class="item"><h4 data-es="📄 Tus resultados son tuyos" data-en="📄 Your results are yours">📄 Tus resultados son tuyos</h4><p data-es="Puedes pedir copia de tus análisis y tu historial médico. Nadie te lo puede negar por deber dinero." data-en="You can request copies of your lab results and medical record. Nobody can deny it because you owe money.">Puedes pedir copia de tus análisis y tu historial médico. Nadie te lo puede negar por deber dinero.</p></div>
+      <div class="item"><h4 data-es="🧾 Factura sorpresa" data-en="🧾 Surprise billing">🧾 Factura sorpresa</h4><p data-es="Si fuiste a un hospital de tu red, en muchos casos no te pueden cobrar de más por un doctor fuera de red que te atendió allí. Si te pasa, pregunta antes de pagar." data-en="If you went to an in-network hospital, in many cases you cannot be charged extra for an out-of-network doctor who treated you there. If it happens, ask before paying.">Si fuiste a un hospital de tu red, en muchos casos no te pueden cobrar de más por un doctor fuera de red que te atendió allí. Si te pasa, pregunta antes de pagar.</p></div>
+      <div class="item"><h4 data-es="🔒 Tu información es privada" data-en="🔒 Your information is private">🔒 Tu información es privada</h4><p data-es="Tu información de salud no se comparte sin tu permiso, salvo excepciones que marca la ley." data-en="Your health information is not shared without your permission, except as the law allows.">Tu información de salud no se comparte sin tu permiso, salvo excepciones que marca la ley.</p></div>
+      <p class="fuente" data-es="Información general basada en HHS y la Sección 1557 de la ACA. No es asesoría legal." data-en="General information based on HHS and ACA Section 1557. Not legal advice.">Información general basada en HHS y la Sección 1557 de la ACA. No es asesoría legal.</p>
+    </section>
+
+    <!-- REVISIÓN ANUAL -->
+    <section id="revision" class="screen">
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>🔄 <span data-es="Revisión anual" data-en="Annual review">Revisión anual</span></h2>
+      <p class="sub" data-es="Antes de renovar tu plan, mira cómo lo usaste este año. Así decides con datos, no con miedo." data-en="Before renewing your plan, look at how you used it this year. Decide with data, not fear.">Antes de renovar tu plan, mira cómo lo usaste este año. Así decides con datos, no con miedo.</p>
+      <div class="ejemplo" data-es="Ejemplo de tu resumen del año:" data-en="Example of your year summary:">Ejemplo de tu resumen del año:</div>
+      <div class="item">
+        <div class="fila"><span data-es="Visitas al doctor primario" data-en="Primary care visits">Visitas al doctor primario</span><span>3</span></div>
+        <div class="fila"><span data-es="Chequeo preventivo usado" data-en="Preventive checkup used">Chequeo preventivo usado</span><span>✅</span></div>
+        <div class="fila"><span data-es="Urgencias" data-en="Urgent care">Urgencias</span><span>1</span></div>
+        <div class="fila"><span data-es="Medicamentos mensuales" data-en="Monthly medications">Medicamentos mensuales</span><span>2</span></div>
+        <div class="fila"><span data-es="Pagaste de tu bolsillo" data-en="You paid out of pocket">Pagaste de tu bolsillo</span><span>$310</span></div>
+        <div class="fila"><span data-es="Tu plan pagó por ti" data-en="Your plan paid for you">Tu plan pagó por ti</span><span>$2,840</span></div>
+      </div>
+      <div class="item"><p data-es="Con este resumen, tu agente puede decirte si tu plan sigue siendo el correcto o si otro te conviene más en la inscripción abierta." data-en="With this summary, your agent can tell you whether your plan is still right or another fits better during open enrollment.">Con este resumen, tu agente puede decirte si tu plan sigue siendo el correcto o si otro te conviene más en la inscripción abierta.</p></div>
     </section>
 
     <!-- CUIDADOR -->
     <section id="cuidador" class="screen">
-      <button class="back" onclick="go('home')">← Volver</button>
-      <h2>👨‍👩‍👧 Modo cuidador</h2>
-      <p class="sub">Si acompañas a tu mamá o tu papá, con su permiso puedes ver lo importante y ayudar sin adivinar.</p>
-      <div class="ejemplo">Ejemplo: estás cuidando a tu mamá, Rosa.</div>
-      <div class="item"><h4>💊 Medicamentos de Rosa</h4><p>Losartán 50 mg — 8:00 a.m. ✅ tomada hoy<br>Metformina 500 mg — 8:00 a.m. y 8:00 p.m.</p></div>
-      <div class="item"><h4>🗓️ Próxima cita</h4><p>Cardiología — martes 23 dic, 10:30 a.m.<br>Recuerda pedir intérprete y llevar su lista de medicamentos.</p></div>
-      <div class="item"><h4>📌 Pasos pendientes</h4><p>• Recoger receta en la farmacia (vence el viernes)<br>• Preguntar por la vacuna contra la gripe</p></div>
-      <button class="btn">➕ Invitar a un familiar</button>
-      <p class="fuente">El paciente autoriza quién ve su información y puede quitar el permiso cuando quiera.</p>
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>👨‍👩‍👧 <span data-es="Modo cuidador" data-en="Caregiver mode">Modo cuidador</span></h2>
+      <p class="sub" data-es="Si acompañas a tu mamá o tu papá, con su permiso puedes ver lo importante y ayudar sin adivinar." data-en="If you help your mom or dad, with their permission you can see what matters and help without guessing.">Si acompañas a tu mamá o tu papá, con su permiso puedes ver lo importante y ayudar sin adivinar.</p>
+      <div class="ejemplo" data-es="Ejemplo: estás cuidando a tu mamá, Rosa." data-en="Example: you are caring for your mom, Rosa.">Ejemplo: estás cuidando a tu mamá, Rosa.</div>
+      <div class="item"><h4 data-es="💊 Medicamentos de Rosa" data-en="💊 Rosa's medications">💊 Medicamentos de Rosa</h4><p data-es="Losartán 50 mg — 8:00 a.m. ✅ tomada hoy<br>Metformina 500 mg — 8:00 a.m. y 8:00 p.m." data-en="Losartan 50 mg — 8:00 a.m. ✅ taken today<br>Metformin 500 mg — 8:00 a.m. and 8:00 p.m.">Losartán 50 mg — 8:00 a.m. ✅ tomada hoy<br>Metformina 500 mg — 8:00 a.m. y 8:00 p.m.</p></div>
+      <div class="item"><h4 data-es="🗓️ Próxima cita" data-en="🗓️ Next appointment">🗓️ Próxima cita</h4><p data-es="Cardiología — martes 23 dic, 10:30 a.m.<br>Recuerda pedir intérprete y llevar su lista de medicamentos." data-en="Cardiology — Tuesday Dec 23, 10:30 a.m.<br>Remember to request an interpreter and bring her medication list.">Cardiología — martes 23 dic, 10:30 a.m.<br>Recuerda pedir intérprete y llevar su lista de medicamentos.</p></div>
+      <div class="item"><h4 data-es="📌 Pasos pendientes" data-en="📌 Pending steps">📌 Pasos pendientes</h4><p data-es="• Recoger receta en la farmacia (vence el viernes)<br>• Preguntar por la vacuna contra la gripe" data-en="• Pick up prescription at the pharmacy (expires Friday)<br>• Ask about the flu vaccine">• Recoger receta en la farmacia (vence el viernes)<br>• Preguntar por la vacuna contra la gripe</p></div>
+      <p class="fuente" data-es="El paciente autoriza quién ve su información y puede quitar el permiso cuando quiera." data-en="The patient authorizes who sees their information and can revoke permission anytime.">El paciente autoriza quién ve su información y puede quitar el permiso cuando quiera.</p>
     </section>
 
     <!-- WHATSAPP / VOZ -->
     <section id="whatsapp" class="screen">
-      <button class="back" onclick="go('home')">← Volver</button>
-      <h2>🎙️ Voz y WhatsApp primero</h2>
-      <p class="sub">¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en audio, en tu idioma.</p>
-      <div class="item"><h4>Así funciona</h4><p>1. Mandas una foto de tu resultado o una nota de voz con tu pregunta.<br>2. Te respondemos con un audio claro y letra grande.<br>3. Si es algo urgente, te decimos que llames al 911 o a tu doctor.</p></div>
-      <div class="item"><h4>🔊 Escuchar en voz alta</h4><p>Toda la app se puede escuchar. Letra grande siempre, sin menús escondidos.</p></div>
-      <button class="btn wa">💬 Abrir WhatsApp</button>
-      <p class="fuente">Tus datos de salud no se venden ni se comparten con anunciantes.</p>
+      <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
+      <h2>🎙️ <span data-es="Voz y WhatsApp primero" data-en="Voice and WhatsApp first">Voz y WhatsApp primero</span></h2>
+      <p class="sub" data-es="¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en audio, en tu idioma." data-en="Do not like typing? Send a voice note or photo by WhatsApp and we reply by audio, in your language.">¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en audio, en tu idioma.</p>
+      <div class="item"><h4 data-es="Así funciona" data-en="How it works">Así funciona</h4><p data-es="1. Mandas una foto de tu resultado o una nota de voz con tu pregunta.<br>2. Te respondemos con un audio claro y letra grande.<br>3. Si es algo urgente, te decimos que llames al 911 o a tu doctor." data-en="1. Send a photo of your result or a voice note with your question.<br>2. We reply with clear audio and large text.<br>3. If it is urgent, we tell you to call 911 or your doctor.">1. Mandas una foto de tu resultado o una nota de voz con tu pregunta.<br>2. Te respondemos con un audio claro y letra grande.<br>3. Si es algo urgente, te decimos que llames al 911 o a tu doctor.</p></div>
+      <button class="btn suave" onclick="leerEnVozAlta()" data-es="🔊 Escuchar esta pantalla en voz alta" data-en="🔊 Listen to this screen out loud">🔊 Escuchar esta pantalla en voz alta</button>
+      <p class="fuente" data-es="Tus datos de salud no se venden ni se comparten con anunciantes." data-en="Your health data is never sold or shared with advertisers.">Tus datos de salud no se venden ni se comparten con anunciantes.</p>
     </section>
   </main>
-  <footer id="footer">Salud Clara · Educación en salud, no diagnóstico · Emergencias: 911</footer>
+  <footer data-es="Salud Clara · Educación en salud, no diagnóstico · Emergencias: 911" data-en="Salud Clara · Health education, not diagnosis · Emergencies: 911">Salud Clara · Educación en salud, no diagnóstico · Emergencias: 911</footer>
 </div>
 <script>
+  let en = false;
+  const T = (es, enTxt) => en ? enTxt : es;
   function go(id){
     document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     window.scrollTo(0,0);
   }
-  let en=false;
-  const ES = {
-    tagline:'Tu salud, explicada en tu idioma.',
-    aviso:'⚠️ <b>Educación, no diagnóstico.</b> Salud Clara te ayuda a entender tu salud. No reemplaza a tu doctor. Si tienes una emergencia, llama al <b>911</b>.',
-    s1:'Entiende tu salud', s2:'Tu salud y tu seguro', s3:'Para ti y tu familia',
-    c1t:'Mis laboratorios', c1p:'Tus resultados explicados en palabras simples.',
-    c2t:'Mis medicamentos', c2p:'Cada pastilla: para qué es y a qué hora.',
-    c3t:'Prepara tu cita', c3p:'Las preguntas clave para tu doctor.',
-    c4t:'Glosario simple', c4p:'Palabras médicas sin tecnicismos.',
-    c5t:'¿Esto lo cubre mi plan?', c5p:'Tu factura y tu EOB, explicados con tus números.',
-    c6t:'Prevención ya pagada', c6p:'Chequeos y vacunas que tu plan cubre sin costo.',
-    c7t:'¿A dónde voy?', c7p:'Emergencias, urgencias, telemedicina o tu clínica.',
-    c8t:'Conoce tus derechos', c8p:'Intérprete gratis y más derechos que casi nadie conoce.',
-    c9t:'Modo cuidador', c9p:'Acompaña a tus padres: medicamentos, citas y pasos.',
-    c10t:'Voz y WhatsApp', c10p:'Manda una nota de voz o una foto. Te respondemos en audio.',
-    fuenteHome:'Fuentes oficiales: MedlinePlus (NIH), CDC y FDA. Prototipo v2 con datos de ejemplo.',
-    footer:'Salud Clara · Educación en salud, no diagnóstico · Emergencias: 911'
-  };
-  const EN = {
-    tagline:'Your health, explained in your language.',
-    aviso:'⚠️ <b>Education, not diagnosis.</b> Salud Clara helps you understand your health. It does not replace your doctor. In an emergency, call <b>911</b>.',
-    s1:'Understand your health', s2:'Your health and your insurance', s3:'For you and your family',
-    c1t:'My lab results', c1p:'Your results explained in simple words.',
-    c2t:'My medications', c2p:'Each pill: what it is for and when.',
-    c3t:'Prepare your visit', c3p:'The key questions for your doctor.',
-    c4t:'Simple glossary', c4p:'Medical words without jargon.',
-    c5t:'Does my plan cover this?', c5p:'Your bill and your EOB, explained with your numbers.',
-    c6t:'Prevention already paid', c6p:'Checkups and vaccines your plan covers at no cost.',
-    c7t:'Where do I go?', c7p:'Emergency, urgent care, telehealth or your clinic.',
-    c8t:'Know your rights', c8p:'Free interpreter and other rights few people know.',
-    c9t:'Caregiver mode', c9p:'Help your parents: medications, visits and next steps.',
-    c10t:'Voice and WhatsApp', c10p:'Send a voice note or a photo. We reply by audio.',
-    fuenteHome:'Official sources: MedlinePlus (NIH), CDC and FDA. Prototype v2 with sample data.',
-    footer:'Salud Clara · Health education, not diagnosis · Emergencies: 911'
-  };
   function toggleLang(){
-    en=!en;
-    document.getElementById('langBtn').textContent = en?'ES':'EN';
-    const d = en?EN:ES;
-    Object.keys(d).forEach(id=>{
-      const el=document.getElementById(id);
-      if(!el) return;
-      if(id==='aviso') el.innerHTML=d[id];
-      else if(id.endsWith('t') && id.length<=4 && el.querySelector('.badge')) el.innerHTML=d[id]+'<span class="badge">'+(en?'NEW':'NUEVO')+'</span>';
-      else el.textContent=d[id];
+    en = !en;
+    document.getElementById('langBtn').textContent = en ? 'ES' : 'EN';
+    document.querySelectorAll('[data-es]').forEach(el=>{
+      el.innerHTML = en ? el.dataset.en : el.dataset.es;
     });
+    pintarMeds(); pintarCita(); pintarPasos(); pintarGlosario(document.getElementById('glosBuscar').value||'');
+    pintarHistorial(); pintarTarjeta();
   }
+  const store = {
+    get(k, d){ try { return JSON.parse(localStorage.getItem('sc_'+k)) ?? d; } catch(e){ return d; } },
+    set(k, v){ try { localStorage.setItem('sc_'+k, JSON.stringify(v)); } catch(e){} }
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------- Laboratorios ---------- */
+  const LABS = {
+    glucosa:{es:'Glucosa (azúcar en sangre, en ayunas)',en:'Glucose (fasting blood sugar)',u:'mg/dL',
+      rangos:[[70,'bajo'],[100,'ok'],[126,'alto'],[1e9,'muyalto']],
+      exp:{bajo:['Está baja. El azúcar baja puede dar temblor, sudor o confusión.','It is low. Low blood sugar can cause shakiness, sweating or confusion.'],
+           ok:['En rango. Menos de 100 en ayunas es lo normal.','In range. Under 100 fasting is normal.'],
+           alto:['Un poco alta: entre 100 y 125 se llama prediabetes. Es una señal de aviso a tiempo, no una sentencia; con comida, movimiento y seguimiento, muchas personas lo revierten.','A bit high: 100–125 is called prediabetes. It is an early warning, not a sentence; with food, movement and follow-up, many people reverse it.'],
+           muyalto:['Alta: 126 o más en ayunas, confirmado en otra prueba, entra en rango de diabetes. Necesita seguimiento con tu doctor pronto.','High: 126 or more fasting, confirmed on another test, is in the diabetes range. It needs follow-up with your doctor soon.']},
+      preg:['¿Necesito repetir la prueba o hacerme la A1C? ¿Qué cambio hago primero?','Do I need to repeat the test or get an A1C? What change should I make first?']},
+    a1c:{es:'A1C (promedio de azúcar de 3 meses)',en:'A1C (3-month blood sugar average)',u:'%',
+      rangos:[[5.7,'ok'],[6.5,'alto'],[1e9,'muyalto']],
+      exp:{ok:['En rango. Menos de 5.7% es lo normal.','In range. Under 5.7% is normal.'],
+           alto:['Entre 5.7% y 6.4% es prediabetes: aviso a tiempo para actuar.','5.7%–6.4% is prediabetes: an early warning to act.'],
+           muyalto:['6.5% o más entra en rango de diabetes. Tu doctor te dirá el plan; con tratamiento se controla.','6.5% or more is in the diabetes range. Your doctor will set the plan; it can be controlled with treatment.']},
+      preg:['¿Cuál es mi meta de A1C y en cuánto tiempo la revisamos?','What is my A1C goal and when do we recheck it?']},
+    colesterol:{es:'Colesterol total',en:'Total cholesterol',u:'mg/dL',
+      rangos:[[200,'ok'],[240,'alto'],[1e9,'muyalto']],
+      exp:{ok:['En rango. Menos de 200 se considera deseable.','In range. Under 200 is considered desirable.'],
+           alto:['Un poco alto: 200–239 es el límite alto. Importa junto con LDL, HDL y triglicéridos.','A bit high: 200–239 is borderline high. It matters together with LDL, HDL and triglycerides.'],
+           muyalto:['Alto: 240 o más aumenta el riesgo del corazón. Habla con tu doctor del plan.','High: 240 or more raises heart risk. Talk with your doctor about the plan.']},
+      preg:['¿Mi riesgo del corazón necesita medicamento o primero cambios de hábitos?','Does my heart risk need medication or lifestyle changes first?']},
+    ldl:{es:'LDL (colesterol «malo»)',en:'LDL («bad» cholesterol)',u:'mg/dL',
+      rangos:[[100,'ok'],[130,'alto'],[1e9,'muyalto']],
+      exp:{ok:['En rango. Menos de 100 es lo ideal para la mayoría.','In range. Under 100 is ideal for most people.'],
+           alto:['Un poco alto: 100–129 está cerca del límite.','A bit high: 100–129 is near the limit.'],
+           muyalto:['Alto: 130 o más. Es el colesterol que tapa arterias; conviene bajarlo.','High: 130 or more. This is the cholesterol that clogs arteries; it should come down.']},
+      preg:['¿Cuál es mi meta de LDL según mi riesgo?','What is my LDL goal based on my risk?']},
+    hdl:{es:'HDL (colesterol «bueno»)',en:'HDL («good» cholesterol)',u:'mg/dL',
+      rangos:[[40,'bajo'],[60,'ok'],[1e9,'muyalto']],
+      exp:{bajo:['Bajo: menos de 40 protege menos el corazón. El ejercicio ayuda a subirlo.','Low: under 40 protects the heart less. Exercise helps raise it.'],
+           ok:['En rango. 40 o más es aceptable; mientras más alto, mejor.','In range. 40 or more is acceptable; higher is better.'],
+           muyalto:['Muy bueno: 60 o más protege el corazón.','Very good: 60 or more protects the heart.']},
+      preg:['¿Cómo puedo subir mi HDL?','How can I raise my HDL?']},
+    trig:{es:'Triglicéridos',en:'Triglycerides',u:'mg/dL',
+      rangos:[[150,'ok'],[200,'alto'],[1e9,'muyalto']],
+      exp:{ok:['En rango. Menos de 150 es lo normal.','In range. Under 150 is normal.'],
+           alto:['Un poco altos: 150–199. Suelen bajar con menos azúcar, alcohol y más movimiento.','A bit high: 150–199. They usually drop with less sugar, alcohol and more movement.'],
+           muyalto:['Altos: 200 o más. Muy altos (500+) pueden afectar el páncreas; sigue el plan de tu doctor.','High: 200 or more. Very high (500+) can affect the pancreas; follow your doctor\u2019s plan.']},
+      preg:['¿Mis triglicéridos necesitan medicamento o cambios de hábitos?','Do my triglycerides need medication or lifestyle changes?']},
+    presionS:{es:'Presión sistólica (el número de arriba)',en:'Systolic pressure (top number)',u:'',
+      rangos:[[90,'bajo'],[120,'ok'],[130,'alto'],[1e9,'muyalto']],
+      exp:{bajo:['Baja. Si te mareas al pararte, coméntalo en tu cita.','Low. If you feel dizzy standing up, mention it at your visit.'],
+           ok:['En rango. Menos de 120 es lo ideal.','In range. Under 120 is ideal.'],
+           alto:['Elevada: 120–129 es aviso. Mídela en casa unos días y anótala.','Elevated: 120–129 is a warning. Measure at home for a few days and write it down.'],
+           muyalto:['Alta: 130 o más entra en hipertensión. Necesita seguimiento y a veces medicamento.','High: 130 or more is hypertension range. It needs follow-up and sometimes medication.']},
+      preg:['¿Debo medirme la presión en casa? ¿Cuál es mi meta?','Should I measure my pressure at home? What is my goal?']},
+    presionD:{es:'Presión diastólica (el número de abajo)',en:'Diastolic pressure (bottom number)',u:'',
+      rangos:[[60,'bajo'],[80,'ok'],[1e9,'muyalto']],
+      exp:{bajo:['Baja. Si te mareas, coméntalo en tu cita.','Low. If you feel dizzy, mention it at your visit.'],
+           ok:['En rango. Menos de 80 es lo ideal.','In range. Under 80 is ideal.'],
+           muyalto:['Alta: 80 o más entra en hipertensión. Necesita seguimiento.','High: 80 or more is hypertension range. It needs follow-up.']},
+      preg:['¿Cuál es mi meta de presión y cómo la seguimos?','What is my pressure goal and how do we track it?']},
+  };
+  function nivelLab(tipo, v){
+    for (const [lim, niv] of LABS[tipo].rangos) if (v < lim) return niv;
+    return 'muyalto';
+  }
+  function explicarLab(){
+    const tipo = document.getElementById('labTipo').value;
+    const v = parseFloat(document.getElementById('labValor').value);
+    const out = document.getElementById('labResultado');
+    if (isNaN(v)) { out.innerHTML = '<div class="item"><p>'+T('Escribe tu valor para explicártelo.','Enter your value so we can explain it.')+'</p></div>'; return; }
+    const L = LABS[tipo], niv = nivelLab(tipo, v);
+    const clase = niv==='ok' ? 'ok' : (niv==='bajo' ? 'bajo' : 'alto');
+    const etiqueta = {ok:T('EN RANGO','IN RANGE'), alto:T('UN POCO ALTO','A BIT HIGH'), muyalto:T('ALTO','HIGH'), bajo:T('BAJO','LOW')}[niv];
+    out.innerHTML = `<div class="item"><div class="top"><h4>${en?L.en:L.es}</h4><span class="valor ${clase}">${v} ${L.u}</span></div>
+      <span class="tag ${clase}">${etiqueta}</span>
+      <p>${en?L.exp[niv][1]:L.exp[niv][0]}</p>
+      <p><b>${T('Pregúntale a tu doctor:','Ask your doctor:')}</b> «${en?L.preg[1]:L.preg[0]}»</p></div>`;
+    const hist = store.get('labs', []);
+    hist.unshift({tipo, v, fecha:new Date().toLocaleDateString()});
+    store.set('labs', hist.slice(0,10));
+    pintarHistorial();
+  }
+  function pintarHistorial(){
+    const hist = store.get('labs', []);
+    const el = document.getElementById('labHistorial');
+    if (!hist.length) { el.innerHTML=''; return; }
+    el.innerHTML = '<div class="seccion">'+T('Tus valores guardados','Your saved values')+'</div>' +
+      hist.map(h=>`<div class="item"><div class="top"><h4>${en?LABS[h.tipo].en:LABS[h.tipo].es}</h4><span class="valor">${h.v} ${LABS[h.tipo].u}</span></div><p>${h.fecha}</p></div>`).join('');
+  }
+
+  /* ---------- Medicamentos ---------- */
+  function pintarMeds(){
+    const meds = store.get('meds', null);
+    const lista = meds ?? [
+      {n:'Metformina 500 mg', p:T('Controlar el azúcar en sangre','Control blood sugar'), h:'8:00 a.m. · 8:00 p.m.'},
+      {n:'Lisinopril 10 mg', p:T('Bajar la presión arterial','Lower blood pressure'), h:'8:00 a.m.'}
+    ];
+    document.getElementById('medLista').innerHTML = lista.map((m,i)=>
+      `<div class="item"><button class="borrar" onclick="borrarMed(${i})">✕</button>
+       <div class="top"><h4>${esc(m.n)}</h4><span class="hora">${esc(m.h)}</span></div>
+       <p><b>${T('Para qué:','What for:')}</b> ${esc(m.p)}</p></div>`).join('') ||
+      '<div class="item"><p>'+T('Aún no tienes medicamentos en tu lista.','No medications on your list yet.')+'</p></div>';
+    if (meds === null) store.set('meds', lista);
+  }
+  function agregarMed(){
+    const n = document.getElementById('medNombre').value.trim();
+    if (!n) return;
+    const meds = store.get('meds', []);
+    meds.push({n, p:document.getElementById('medPara').value.trim() || T('Pregunta a tu farmacia','Ask your pharmacy'), h:document.getElementById('medHora').value.trim()});
+    store.set('meds', meds);
+    ['medNombre','medPara','medHora'].forEach(id=>document.getElementById(id).value='');
+    pintarMeds();
+  }
+  function borrarMed(i){ const m = store.get('meds', []); m.splice(i,1); store.set('meds', m); pintarMeds(); }
+
+  /* ---------- Cita ---------- */
+  function pintarCita(){
+    const items = store.get('cita', []);
+    document.getElementById('citaLista').innerHTML = items.map((t,i)=>
+      `<div class="item"><button class="borrar" onclick="borrarCita(${i})">✕</button><p>${i+1}. ${esc(t)}</p></div>`).join('');
+  }
+  function agregarCita(){
+    const t = document.getElementById('citaTexto').value.trim();
+    if (!t) return;
+    const items = store.get('cita', []); items.push(t); store.set('cita', items);
+    document.getElementById('citaTexto').value=''; pintarCita();
+  }
+  function borrarCita(i){ const a = store.get('cita', []); a.splice(i,1); store.set('cita', a); pintarCita(); }
+  function resumenCita(){
+    const items = store.get('cita', []), meds = store.get('meds', []), labs = store.get('labs', []);
+    document.getElementById('citaResumen').innerHTML =
+      `<div class="tarjeta" style="margin-top:14px"><h3>📋 ${T('Resumen para mi doctor','Summary for my doctor')}</h3>
+       <p><span class="lbl">${T('Síntomas y preguntas','Symptoms and questions')}</span><br>${items.length?items.map(esc).join('<br>'):T('—','—')}</p>
+       <p style="margin-top:10px"><span class="lbl">${T('Medicamentos','Medications')}</span><br>${meds.length?meds.map(m=>esc(m.n)+' · '+esc(m.h)).join('<br>'):T('—','—')}</p>
+       <p style="margin-top:10px"><span class="lbl">${T('Últimos valores','Latest values')}</span><br>${labs.length?labs.slice(0,4).map(h=>(en?LABS[h.tipo].en:LABS[h.tipo].es)+': '+h.v+' '+LABS[h.tipo].u).join('<br>'):T('—','—')}</p></div>`;
+  }
+
+  /* ---------- Después de la cita ---------- */
+  function pintarPasos(){
+    const pasos = store.get('pasos', null);
+    const lista = pasos ?? [
+      {t:T('Hacerme el análisis A1C','Get my A1C test'), f:'', hecho:false},
+      {t:T('Recoger receta en la farmacia','Pick up prescription at the pharmacy'), f:'', hecho:false}
+    ];
+    document.getElementById('pasoLista').innerHTML = lista.map((p,i)=>
+      `<div class="check"><input type="checkbox" ${p.hecho?'checked':''} onchange="marcarPaso(${i})">
+       <span style="${p.hecho?'text-decoration:line-through;opacity:.6':''}">${esc(p.t)}${p.f?`<span class="fecha">📅 ${esc(p.f)}</span>`:''}</span>
+       <button class="borrar" onclick="borrarPaso(${i})">✕</button></div>`).join('') ||
+      '<p>'+T('Sin pasos pendientes. 🎉','No pending steps. 🎉')+'</p>';
+    if (pasos === null) store.set('pasos', lista);
+  }
+  function agregarPaso(){
+    const t = document.getElementById('pasoTexto').value.trim();
+    if (!t) return;
+    const pasos = store.get('pasos', []);
+    pasos.push({t, f:document.getElementById('pasoFecha').value, hecho:false});
+    store.set('pasos', pasos);
+    document.getElementById('pasoTexto').value=''; document.getElementById('pasoFecha').value='';
+    pintarPasos();
+  }
+  function marcarPaso(i){ const p = store.get('pasos', []); p[i].hecho = !p[i].hecho; store.set('pasos', p); pintarPasos(); }
+  function borrarPaso(i){ const p = store.get('pasos', []); p.splice(i,1); store.set('pasos', p); pintarPasos(); }
+
+  /* ---------- Glosario ---------- */
+  const GLOSARIO = [
+    ['Prediabetes','Prediabetes','El azúcar en sangre está más alta de lo normal, pero aún no es diabetes. Es una señal de aviso a tiempo.','Blood sugar is higher than normal but not yet diabetes. It is an early warning.'],
+    ['A1C','A1C','Análisis que muestra tu promedio de azúcar de los últimos 3 meses. Menos de 5.7% es normal.','A test showing your average blood sugar over the last 3 months. Under 5.7% is normal.'],
+    ['EOB','EOB (Explanation of Benefits)','El papel que te manda el seguro explicando qué pagó y qué te toca a ti. No es una factura.','The paper your insurer sends explaining what it paid and what you owe. It is not a bill.'],
+    ['Deducible','Deductible','Lo que pagas tú primero cada año antes de que el seguro empiece a compartir el costo.','What you pay first each year before insurance starts sharing the cost.'],
+    ['Copago','Copay','Cantidad fija que pagas en cada visita o receta, según tu plan.','A fixed amount you pay at each visit or prescription, per your plan.'],
+    ['Coaseguro','Coinsurance','Porcentaje del costo que pagas tú después del deducible. Ejemplo: 20%.','The percentage of the cost you pay after the deductible. Example: 20%.'],
+    ['Máximo de bolsillo','Out-of-pocket maximum','Lo máximo que pagas en un año por servicios cubiertos. Después, el plan paga el 100%.','The most you pay in a year for covered services. After that, the plan pays 100%.'],
+    ['Referido','Referral','Cuando tu doctor te envía con un especialista. Algunos planes lo exigen para cubrir la visita.','When your doctor sends you to a specialist. Some plans require it to cover the visit.'],
+    ['Red de proveedores','Provider network','Los doctores y hospitales que tienen acuerdo con tu plan. Fuera de red cuesta más.','Doctors and hospitals that have an agreement with your plan. Out of network costs more.'],
+    ['Formulario','Formulary','La lista de medicamentos que cubre tu plan, ordenados por niveles de precio.','The list of medications your plan covers, organized by price tiers.'],
+    ['Genérico','Generic','La misma medicina sin marca. Funciona igual y cuesta menos.','The same medicine without a brand name. Works the same and costs less.'],
+    ['Autorización previa','Prior authorization','Permiso que el plan debe dar antes de ciertos servicios o medicamentos.','Approval the plan must give before certain services or medications.'],
+    ['Hipertensión','Hypertension','Presión arterial alta de forma constante: 130/80 o más.','Consistently high blood pressure: 130/80 or higher.'],
+    ['Colesterol LDL','LDL cholesterol','El colesterol «malo»: el que tapa las arterias. Menos de 100 es lo ideal.','«Bad» cholesterol: the one that clogs arteries. Under 100 is ideal.'],
+    ['Urgencias','Urgent care','Clínica para problemas que no pueden esperar pero no son emergencias.','A clinic for problems that cannot wait but are not emergencies.'],
+    ['Telemedicina','Telehealth','Consulta con el doctor por video o teléfono, desde tu casa.','A doctor visit by video or phone, from home.'],
+  ];
+  function pintarGlosario(filtro){
+    const f = (filtro||'').toLowerCase();
+    const lista = GLOSARIO.filter(g => !f || g[0].toLowerCase().includes(f) || g[1].toLowerCase().includes(f));
+    document.getElementById('glosLista').innerHTML = lista.map(g =>
+      `<div class="item"><h4>${en?g[1]:g[0]}</h4><p>${en?g[3]:g[2]}</p></div>`).join('') ||
+      '<div class="item"><p>'+T('No encontramos esa palabra. Pregúntanos por WhatsApp.','We did not find that word. Ask us on WhatsApp.')+'</p></div>';
+  }
+  function filtrarGlosario(){ pintarGlosario(document.getElementById('glosBuscar').value); }
+
+  /* ---------- Tarjeta de emergencia ---------- */
+  function guardarTarjeta(){
+    store.set('tarjeta', {
+      n:document.getElementById('tjNombre').value.trim(),
+      a:document.getElementById('tjAlergias').value.trim(),
+      c:document.getElementById('tjCond').value.trim(),
+      k:document.getElementById('tjContacto').value.trim()
+    });
+    pintarTarjeta();
+  }
+  function pintarTarjeta(){
+    const t = store.get('tarjeta', null);
+    const el = document.getElementById('tjVista');
+    if (!t || !t.n) { el.innerHTML=''; return; }
+    const meds = store.get('meds', []);
+    el.innerHTML = `<div class="tarjeta"><h3>🆘 ${esc(t.n)}</h3>
+      <p><span class="lbl">${T('Alergias / Allergies','Allergies / Alergias')}</span><br>${esc(t.a||'—')}</p>
+      <p style="margin-top:8px"><span class="lbl">${T('Condiciones / Conditions','Conditions / Condiciones')}</span><br>${esc(t.c||'—')}</p>
+      <p style="margin-top:8px"><span class="lbl">${T('Medicamentos / Medications','Medications / Medicamentos')}</span><br>${meds.length?meds.map(m=>esc(m.n)).join(' · '):'—'}</p>
+      <p style="margin-top:8px"><span class="lbl">${T('Contacto de emergencia / Emergency contact','Emergency contact / Contacto de emergencia')}</span><br>${esc(t.k||'—')}</p>
+      <p style="margin-top:10px;font-size:13px;opacity:.9">${T('Necesito un intérprete en español, por favor.','I need a Spanish interpreter, please.')}</p></div>`;
+  }
+
+  /* ---------- Factura ---------- */
+  function explicarFactura(){
+    const cobro = parseFloat(document.getElementById('fcCobro').value)||0;
+    const plan = parseFloat(document.getElementById('fcPlan').value)||0;
+    const debo = parseFloat(document.getElementById('fcDebo').value)||0;
+    const suma = plan + debo;
+    let aviso = '';
+    if (cobro && Math.abs(suma - cobro) > 0.5) {
+      aviso = `<p><b>⚠️ ${T('Ojo:','Heads up:')}</b> ${T('lo que pagó el plan más lo que debes tú no suma lo que cobró el proveedor. Puede haber un descuento negociado — o un error. Antes de pagar, llama a tu aseguradora y pregunta.','what the plan paid plus what you owe does not add up to what the provider charged. There may be a negotiated discount — or an error. Before paying, call your insurer and ask.')}</p>`;
+    } else if (cobro) {
+      aviso = `<p>✅ ${T('Las cuentas cuadran: plan + tu parte = total cobrado.','The math checks out: plan + your share = total charged.')}</p>`;
+    }
+    document.getElementById('fcResultado').innerHTML =
+      `<div class="item">
+        <div class="fila"><span>${T('El proveedor cobró','The provider charged')}</span><span>$${cobro.toFixed(2)}</span></div>
+        <div class="fila"><span>${T('Tu plan pagó','Your plan paid')}</span><span>−$${plan.toFixed(2)}</span></div>
+        <div class="fila"><span>${T('Lo que debes tú','What you owe')}</span><span>$${debo.toFixed(2)}</span></div>
+        ${aviso}
+        <p>${T('Si la factura del proveedor te cobra más que esta cantidad, no pagues todavía: compárala con tu EOB.','If the provider bill charges more than this amount, do not pay yet: compare it with your EOB.')}</p>
+      </div>`;
+  }
+
+  /* ---------- Prevención ---------- */
+  function verPrevencion(){
+    const edad = parseInt(document.getElementById('pvEdad').value);
+    const sexo = document.getElementById('pvSexo').value;
+    const out = document.getElementById('pvResultado');
+    if (isNaN(edad)) { out.innerHTML = '<div class="item"><p>'+T('Escribe tu edad para ver tus chequeos.','Enter your age to see your checkups.')+'</p></div>'; return; }
+    const lista = [
+      [T('Chequeo anual (visita preventiva)','Annual checkup (preventive visit)'), T('Una vez al año con tu doctor primario.','Once a year with your primary doctor.')],
+      [T('Vacuna contra la gripe','Flu vaccine'), T('Cada año, en tu farmacia o clínica.','Every year, at your pharmacy or clinic.')],
+      [T('Presión arterial y peso','Blood pressure and weight'), T('En cada visita preventiva.','At every preventive visit.')],
+    ];
+    if (edad >= 35) lista.push([T('Prueba de diabetes (A1C)','Diabetes test (A1C)'), T('Desde los 35, o antes si hay riesgo.','From age 35, or earlier if at risk.')]);
+    if (edad >= 40) lista.push([T('Colesterol y riesgo del corazón','Cholesterol and heart risk'), T('Análisis de sangre periódico.','Periodic blood test.')]);
+    if (edad >= 45) lista.push([T('Cáncer de colon (colonoscopy u otra prueba)','Colon cancer screening'), T('Desde los 45 hasta los 75.','From 45 to 75.')]);
+    if (sexo === 'f' && edad >= 21 && edad <= 65) lista.push([T('Papanicolaou (Pap)','Pap test'), T('Cada 3 años, o según tu doctor.','Every 3 years, or as your doctor advises.')]);
+    if (sexo === 'f' && edad >= 40) lista.push([T('Mamografía','Mammogram'), T('Cada 2 años desde los 40.','Every 2 years from age 40.')]);
+    if (edad >= 50) lista.push([T('Vacuna contra la culebrilla (shingles)','Shingles vaccine'), T('Desde los 50, dos dosis.','From age 50, two doses.')]);
+    if (edad >= 65) lista.push([T('Vacuna contra la neumonía','Pneumonia vaccine'), T('Desde los 65.','From age 65.')]);
+    if (sexo === 'm' && edad >= 65) lista.push([T('Aneurisma de aorta (una vez, si fumaste)','Aortic aneurysm screening (once, if you smoked)'), T('Pregunta en tu chequeo anual.','Ask at your annual checkup.')]);
+    out.innerHTML = lista.map(([t,d]) =>
+      `<div class="item"><div class="top"><h4>${t}</h4><span class="valor ok">$0</span></div><p>${d}</p></div>`).join('');
+  }
+
+  /* ---------- Voz ---------- */
+  function leerEnVozAlta(){
+    const texto = document.querySelector('#whatsapp').innerText;
+    const u = new SpeechSynthesisUtterance(texto);
+    u.lang = en ? 'en-US' : 'es-ES';
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+
+  pintarMeds(); pintarCita(); pintarPasos(); pintarGlosario(''); pintarHistorial(); pintarTarjeta();
 </script>
 </body>
 </html>
