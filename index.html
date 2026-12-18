@@ -312,9 +312,13 @@
       <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
       <h2>🎙️ <span data-es="Voz y WhatsApp primero" data-en="Voice and WhatsApp first">Voz y WhatsApp primero</span></h2>
       <p class="sub" data-es="¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en audio, en tu idioma." data-en="Do not like typing? Send a voice note or photo by WhatsApp and we reply by audio, in your language.">¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en audio, en tu idioma.</p>
-      <div class="item"><h4 data-es="Así funciona" data-en="How it works">Así funciona</h4><p data-es="1. Mandas una foto de tu resultado o una nota de voz con tu pregunta.<br>2. Te respondemos con un audio claro y letra grande.<br>3. Si es algo urgente, te decimos que llames al 911 o a tu doctor." data-en="1. Send a photo of your result or a voice note with your question.<br>2. We reply with clear audio and large text.<br>3. If it is urgent, we tell you to call 911 or your doctor.">1. Mandas una foto de tu resultado o una nota de voz con tu pregunta.<br>2. Te respondemos con un audio claro y letra grande.<br>3. Si es algo urgente, te decimos que llames al 911 o a tu doctor.</p></div>
+      <div class="item"><h4 data-es="Así funciona" data-en="How it works">Así funciona</h4><p data-es="1. Toca un botón de abajo y se abre tu WhatsApp.<br>2. Manda una <b>nota de voz</b> con tu pregunta o una <b>foto</b> de tu resultado, tu receta o tu factura.<br>3. Te respondemos en tu idioma, con audio claro y letra grande.<br>4. Si es algo urgente, llama al <b>911</b> o a tu doctor — WhatsApp no es para emergencias." data-en="1. Tap a button below and your WhatsApp opens.<br>2. Send a <b>voice note</b> with your question or a <b>photo</b> of your result, prescription or bill.<br>3. We reply in your language, with clear audio and large text.<br>4. If it is urgent, call <b>911</b> or your doctor — WhatsApp is not for emergencies.">1. Toca un botón de abajo y se abre tu WhatsApp.<br>2. Manda una <b>nota de voz</b> con tu pregunta o una <b>foto</b> de tu resultado, tu receta o tu factura.<br>3. Te respondemos en tu idioma, con audio claro y letra grande.<br>4. Si es algo urgente, llama al <b>911</b> o a tu doctor — WhatsApp no es para emergencias.</p></div>
+      <button class="btn wa" onclick="abrirWhatsApp('general')" data-es="💬 Preguntar por WhatsApp" data-en="💬 Ask on WhatsApp">💬 Preguntar por WhatsApp</button>
+      <button class="btn suave" onclick="abrirWhatsApp('medicamento')" data-es="💊 Pregunta sobre un medicamento" data-en="💊 Question about a medication">💊 Pregunta sobre un medicamento</button>
+      <button class="btn suave" onclick="abrirWhatsApp('laboratorio')" data-es="🧪 Pregunta sobre mis laboratorios" data-en="🧪 Question about my lab results">🧪 Pregunta sobre mis laboratorios</button>
+      <button class="btn suave" onclick="abrirWhatsApp('factura')" data-es="🧾 Pregunta sobre mi factura o mi plan" data-en="🧾 Question about my bill or my plan">🧾 Pregunta sobre mi factura o mi plan</button>
       <button class="btn suave" onclick="leerEnVozAlta()" data-es="🔊 Escuchar esta pantalla en voz alta" data-en="🔊 Listen to this screen out loud">🔊 Escuchar esta pantalla en voz alta</button>
-      <p class="fuente" data-es="Tus datos de salud no se venden ni se comparten con anunciantes." data-en="Your health data is never sold or shared with advertisers.">Tus datos de salud no se venden ni se comparten con anunciantes.</p>
+      <p class="fuente" data-es="Al tocar un botón se abre WhatsApp con el mensaje ya escrito; tú decides si lo envías. Tus datos de salud no se venden ni se comparten con anunciantes." data-en="Tapping a button opens WhatsApp with the message already written; you decide whether to send it. Your health data is never sold or shared with advertisers.">Al tocar un botón se abre WhatsApp con el mensaje ya escrito; tú decides si lo envías. Tus datos de salud no se venden ni se comparten con anunciantes.</p>
     </section>
   </main>
   <footer data-es="Salud Clara · Educación en salud, no diagnóstico · Emergencias: 911" data-en="Salud Clara · Health education, not diagnosis · Emergencies: 911">Salud Clara · Educación en salud, no diagnóstico · Emergencias: 911</footer>
@@ -732,6 +736,19 @@
     if (sexo === 'm' && edad >= 65) lista.push([T('Aneurisma de aorta (una vez, si fumaste)','Aortic aneurysm screening (once, if you smoked)'), T('Pregunta en tu chequeo anual.','Ask at your annual checkup.')]);
     out.innerHTML = lista.map(([t,d]) =>
       `<div class="item"><div class="top"><h4>${t}</h4><span class="valor ok">$0</span></div><p>${d}</p></div>`).join('');
+  }
+
+  /* ---------- WhatsApp ---------- */
+  const WA_NUMERO = '18133232131'; // WhatsApp de Alexey (Garcia Choice Insurance)
+  function abrirWhatsApp(tipo){
+    const msgs = {
+      general:    ['Hola, vengo de Salud Clara. Tengo una pregunta sobre mi salud o mi seguro:', 'Hello, I come from Salud Clara. I have a question about my health or my insurance:'],
+      medicamento:['Hola, vengo de Salud Clara. Tengo una pregunta sobre un medicamento:', 'Hello, I come from Salud Clara. I have a question about a medication:'],
+      laboratorio:['Hola, vengo de Salud Clara. Tengo una pregunta sobre mis laboratorios:', 'Hello, I come from Salud Clara. I have a question about my lab results:'],
+      factura:    ['Hola, vengo de Salud Clara. Tengo una pregunta sobre mi factura o mi plan:', 'Hello, I come from Salud Clara. I have a question about my bill or my plan:']
+    };
+    const texto = encodeURIComponent(en ? msgs[tipo][1] : msgs[tipo][0]);
+    window.open('https://wa.me/' + WA_NUMERO + '?text=' + texto, '_blank');
   }
 
   /* ---------- Voz ---------- */
