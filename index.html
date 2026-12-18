@@ -135,13 +135,13 @@
       <p class="sub" data-es="Tu lista clara: para qué es cada pastilla y a qué hora. Se guarda solo en tu teléfono." data-en="Your clear list: what each pill is for and when. Saved only on your phone.">Tu lista clara: para qué es cada pastilla y a qué hora. Se guarda solo en tu teléfono.</p>
       <div id="medLista"></div>
       <div class="form">
-        <label data-es="Nombre del medicamento" data-en="Medication name">Nombre del medicamento</label>
-        <input id="medNombre" placeholder="Metformina 500 mg">
-        <label data-es="¿Para qué es? (si lo sabes)" data-en="What is it for? (if you know)">¿Para qué es? (si lo sabes)</label>
-        <input id="medPara" placeholder="Controlar el azúcar / Control blood sugar">
+        <label data-es="Escribe tu medicamento y te decimos para qué es" data-en="Type your medication and we tell you what it is for">Escribe tu medicamento y te decimos para qué es</label>
+        <input id="medBuscar" oninput="buscarMed()" placeholder="🔎 Metformina, losartán, omeprazol…" autocomplete="off">
+        <div id="medSugerencias"></div>
+        <div id="medInfo"></div>
         <label data-es="Horario" data-en="Schedule">Horario</label>
         <input id="medHora" placeholder="8:00 a.m. · 8:00 p.m.">
-        <button class="btn" onclick="agregarMed()" data-es="➕ Agregar medicamento" data-en="➕ Add medication">➕ Agregar medicamento</button>
+        <button class="btn" onclick="agregarMed()" data-es="➕ Agregar a mi lista" data-en="➕ Add to my list">➕ Agregar a mi lista</button>
       </div>
       <div class="item"><p data-es="<b>Si se te olvida una dosis:</b> revisa la etiqueta de tu medicamento o pregunta a tu farmacia. Nunca tomes doble. Y nunca cambies ni suspendas un medicamento sin hablar con tu doctor." data-en="<b>If you miss a dose:</b> check your medication label or ask your pharmacy. Never take a double dose. And never change or stop a medication without talking to your doctor."><b>Si se te olvida una dosis:</b> revisa la etiqueta de tu medicamento o pregunta a tu farmacia. Nunca tomes doble. Y nunca cambies ni suspendas un medicamento sin hablar con tu doctor.</p></div>
     </section>
@@ -438,14 +438,105 @@
       '<div class="item"><p>'+T('Aún no tienes medicamentos en tu lista.','No medications on your list yet.')+'</p></div>';
     if (meds === null) store.set('meds', lista);
   }
+  /* Base de medicamentos comunes: para qué es + presentaciones (mg) que existen.
+     Información general educativa (MedlinePlus/FDA). Nunca indica qué dosis tomar. */
+  const MEDS_DB = [
+    {n:'Metformina', en:'Metformin', alias:['metformin','glucophage'], para:['Controlar el azúcar en sangre en diabetes tipo 2 y prediabetes. Se toma con comida.','Control blood sugar in type 2 diabetes and prediabetes. Taken with food.'], dosis:['500 mg','850 mg','1000 mg','500 mg ER','750 mg ER','1000 mg ER']},
+    {n:'Lisinopril', en:'Lisinopril', alias:['zestril','prinivil'], para:['Bajar la presión arterial y proteger el corazón y los riñones.','Lower blood pressure and protect the heart and kidneys.'], dosis:['2.5 mg','5 mg','10 mg','20 mg','30 mg','40 mg']},
+    {n:'Losartán', en:'Losartan', alias:['losartan','cozaar'], para:['Bajar la presión arterial y proteger los riñones, sobre todo con diabetes.','Lower blood pressure and protect the kidneys, especially with diabetes.'], dosis:['25 mg','50 mg','100 mg']},
+    {n:'Amlodipina', en:'Amlodipine', alias:['amlodipine','norvasc'], para:['Bajar la presión arterial relajando los vasos sanguíneos.','Lower blood pressure by relaxing blood vessels.'], dosis:['2.5 mg','5 mg','10 mg']},
+    {n:'Hidroclorotiazida', en:'Hydrochlorothiazide (HCTZ)', alias:['hctz','hydrochlorothiazide'], para:['Diurético: ayuda a bajar la presión eliminando líquido por la orina.','Diuretic: helps lower blood pressure by removing fluid through urine.'], dosis:['12.5 mg','25 mg','50 mg']},
+    {n:'Metoprolol', en:'Metoprolol', alias:['lopressor','toprol'], para:['Bajar la presión y cuidar el corazón; hace que lata más despacio.','Lower blood pressure and protect the heart; slows the heartbeat.'], dosis:['25 mg','50 mg','100 mg','25 mg ER','50 mg ER','100 mg ER','200 mg ER']},
+    {n:'Atorvastatina', en:'Atorvastatin', alias:['atorvastatin','lipitor'], para:['Bajar el colesterol LDL («malo») y proteger el corazón.','Lower LDL («bad») cholesterol and protect the heart.'], dosis:['10 mg','20 mg','40 mg','80 mg']},
+    {n:'Simvastatina', en:'Simvastatin', alias:['simvastatin','zocor'], para:['Bajar el colesterol. Suele tomarse de noche.','Lower cholesterol. Usually taken at night.'], dosis:['5 mg','10 mg','20 mg','40 mg','80 mg']},
+    {n:'Rosuvastatina', en:'Rosuvastatin', alias:['rosuvastatin','crestor'], para:['Bajar el colesterol LDL.','Lower LDL cholesterol.'], dosis:['5 mg','10 mg','20 mg','40 mg']},
+    {n:'Omeprazol', en:'Omeprazole', alias:['omeprazole','prilosec'], para:['Reducir el ácido del estómago: reflujo y acidez.','Reduce stomach acid: reflux and heartburn.'], dosis:['10 mg','20 mg','40 mg']},
+    {n:'Pantoprazol', en:'Pantoprazole', alias:['pantoprazole','protonix'], para:['Reducir el ácido del estómago: reflujo y úlceras.','Reduce stomach acid: reflux and ulcers.'], dosis:['20 mg','40 mg']},
+    {n:'Levotiroxina', en:'Levothyroxine', alias:['levothyroxine','synthroid'], para:['Reemplazar la hormona de la tiroides cuando trabaja poco (hipotiroidismo). Se toma en ayunas.','Replace thyroid hormone when the thyroid is underactive. Taken on an empty stomach.'], dosis:['25 mcg','50 mcg','75 mcg','88 mcg','100 mcg','112 mcg','125 mcg','137 mcg','150 mcg','175 mcg','200 mcg']},
+    {n:'Gabapentina', en:'Gabapentin', alias:['gabapentin','neurontin'], para:['Dolor de nervios (neuropatía) y a veces convulsiones. Puede dar sueño.','Nerve pain (neuropathy) and sometimes seizures. Can cause sleepiness.'], dosis:['100 mg','300 mg','400 mg','600 mg','800 mg']},
+    {n:'Glipizida', en:'Glipizide', alias:['glipizide','glucotrol'], para:['Bajar el azúcar en diabetes tipo 2. Ojo con azúcar baja si no comes.','Lower blood sugar in type 2 diabetes. Watch for low sugar if you skip meals.'], dosis:['5 mg','10 mg','2.5 mg ER','5 mg ER','10 mg ER']},
+    {n:'Sitagliptina (Januvia)', en:'Sitagliptin (Januvia)', alias:['januvia','sitagliptin'], para:['Controlar el azúcar en diabetes tipo 2.','Control blood sugar in type 2 diabetes.'], dosis:['25 mg','50 mg','100 mg']},
+    {n:'Empagliflozina (Jardiance)', en:'Empagliflozin (Jardiance)', alias:['jardiance','empagliflozin'], para:['Controlar el azúcar y proteger corazón y riñones en diabetes tipo 2.','Control blood sugar and protect heart and kidneys in type 2 diabetes.'], dosis:['10 mg','25 mg']},
+    {n:'Semaglutida (Ozempic)', en:'Semaglutide (Ozempic)', alias:['ozempic','semaglutide','wegovy','rybelsus'], para:['Controlar el azúcar en diabetes tipo 2; también baja el apetito. Inyección semanal (Ozempic) o pastilla diaria (Rybelsus).','Control blood sugar in type 2 diabetes; also reduces appetite. Weekly injection (Ozempic) or daily pill (Rybelsus).'], dosis:['0.25 mg','0.5 mg','1 mg','2 mg','3 mg (pastilla)','7 mg (pastilla)','14 mg (pastilla)']},
+    {n:'Insulina glargina (Lantus)', en:'Insulin glargine (Lantus)', alias:['lantus','glargine','basaglar','toujeo'], para:['Insulina de acción larga para controlar el azúcar todo el día.','Long-acting insulin to control blood sugar all day.'], dosis:['100 unidades/mL (pluma)','300 unidades/mL (Toujeo)']},
+    {n:'Aspirina', en:'Aspirin', alias:['aspirin','aspirina'], para:['En dosis baja, ayudar a prevenir infartos y derrames en personas con riesgo. También para dolor y fiebre.','At low dose, help prevent heart attacks and strokes in people at risk. Also for pain and fever.'], dosis:['81 mg','325 mg']},
+    {n:'Clopidogrel (Plavix)', en:'Clopidogrel (Plavix)', alias:['plavix','clopidogrel'], para:['Evitar coágulos: después de un stent, infarto o derrame.','Prevent clots: after a stent, heart attack or stroke.'], dosis:['75 mg','300 mg']},
+    {n:'Apixabán (Eliquis)', en:'Apixaban (Eliquis)', alias:['eliquis','apixaban'], para:['Anticoagulante: prevenir coágulos y derrames, por ejemplo con fibrilación auricular.','Blood thinner: prevent clots and strokes, for example with atrial fibrillation.'], dosis:['2.5 mg','5 mg']},
+    {n:'Warfarina', en:'Warfarin', alias:['warfarin','coumadin'], para:['Anticoagulante para prevenir coágulos. Necesita análisis de sangre (INR) periódicos.','Blood thinner to prevent clots. Needs regular blood tests (INR).'], dosis:['1 mg','2 mg','2.5 mg','3 mg','4 mg','5 mg','6 mg','7.5 mg','10 mg']},
+    {n:'Furosemida (Lasix)', en:'Furosemide (Lasix)', alias:['lasix','furosemide'], para:['Diurético fuerte: sacar líquido acumulado (piernas hinchadas, corazón).','Strong diuretic: remove excess fluid (swollen legs, heart failure).'], dosis:['20 mg','40 mg','80 mg']},
+    {n:'Albuterol (inhalador)', en:'Albuterol (inhaler)', alias:['albuterol','ventolin','proair','salbutamol'], para:['Abrir las vías respiratorias en asma o EPOC. Es el inhalador de rescate.','Open airways in asthma or COPD. It is the rescue inhaler.'], dosis:['90 mcg por puff','2.5 mg/3 mL (nebulizador)']},
+    {n:'Fluticasona (inhalador)', en:'Fluticasone (inhaler)', alias:['fluticasone','flovent'], para:['Controlar la inflamación del asma a diario. No es de rescate.','Control asthma inflammation daily. Not a rescue inhaler.'], dosis:['44 mcg','110 mcg','220 mcg']},
+    {n:'Montelukast (Singulair)', en:'Montelukast (Singulair)', alias:['singulair','montelukast'], para:['Asma y alergias. Suele tomarse de noche.','Asthma and allergies. Usually taken at night.'], dosis:['4 mg','5 mg','10 mg']},
+    {n:'Prednisona', en:'Prednisone', alias:['prednisone','prednisona'], para:['Corticoide contra inflamación fuerte: asma, alergias, artritis. Uso corto casi siempre.','Steroid for strong inflammation: asthma, allergies, arthritis. Usually short-term.'], dosis:['1 mg','2.5 mg','5 mg','10 mg','20 mg','50 mg']},
+    {n:'Amoxicilina', en:'Amoxicillin', alias:['amoxicillin','amoxicilina'], para:['Antibiótico para infecciones bacterianas (oído, garganta, sinusitis). Termina todo el tratamiento.','Antibiotic for bacterial infections (ear, throat, sinus). Finish the whole course.'], dosis:['250 mg','500 mg','875 mg','125 mg/5 mL','250 mg/5 mL']},
+    {n:'Ibuprofeno (Advil/Motrin)', en:'Ibuprofen (Advil/Motrin)', alias:['ibuprofen','advil','motrin'], para:['Dolor, inflamación y fiebre. Tómalo con comida; cuidado con estómago y riñones.','Pain, inflammation and fever. Take with food; careful with stomach and kidneys.'], dosis:['200 mg','400 mg','600 mg','800 mg']},
+    {n:'Acetaminofén (Tylenol)', en:'Acetaminophen (Tylenol)', alias:['tylenol','acetaminophen','paracetamol'], para:['Dolor y fiebre. No pases el máximo diario: cuida el hígado.','Pain and fever. Do not exceed the daily maximum: protect your liver.'], dosis:['325 mg','500 mg','650 mg ER']},
+    {n:'Tramadol', en:'Tramadol', alias:['tramadol','ultram'], para:['Dolor moderado a fuerte. Puede dar sueño y crear dependencia: uso corto.','Moderate to severe pain. Can cause sleepiness and dependence: short-term use.'], dosis:['50 mg','100 mg ER','200 mg ER','300 mg ER']},
+    {n:'Ciclobenzaprina (Flexeril)', en:'Cyclobenzaprine (Flexeril)', alias:['flexeril','cyclobenzaprine'], para:['Relajar músculos en espasmos y dolor de espalda. Da sueño.','Relax muscles for spasms and back pain. Causes sleepiness.'], dosis:['5 mg','10 mg']},
+    {n:'Sertralina (Zoloft)', en:'Sertraline (Zoloft)', alias:['zoloft','sertraline'], para:['Depresión y ansiedad. Tarda semanas en hacer efecto; no la suspendas de golpe.','Depression and anxiety. Takes weeks to work; do not stop suddenly.'], dosis:['25 mg','50 mg','100 mg']},
+    {n:'Escitalopram (Lexapro)', en:'Escitalopram (Lexapro)', alias:['lexapro','escitalopram'], para:['Depresión y ansiedad.','Depression and anxiety.'], dosis:['5 mg','10 mg','20 mg']},
+    {n:'Trazodona', en:'Trazodone', alias:['trazodone','desyrel'], para:['En dosis baja, ayudar a dormir; en dosis mayor, depresión.','At low dose, help with sleep; at higher doses, depression.'], dosis:['50 mg','100 mg','150 mg','300 mg']},
+    {n:'Cetirizina (Zyrtec)', en:'Cetirizine (Zyrtec)', alias:['zyrtec','cetirizine'], para:['Alergias: estornudos, picazón, ojos llorosos.','Allergies: sneezing, itching, watery eyes.'], dosis:['5 mg','10 mg']},
+    {n:'Loratadina (Claritin)', en:'Loratadine (Claritin)', alias:['claritin','loratadine'], para:['Alergias sin dar mucho sueño.','Allergies without much sleepiness.'], dosis:['10 mg']},
+    {n:'Tamsulosina (Flomax)', en:'Tamsulosin (Flomax)', alias:['flomax','tamsulosin'], para:['Próstata agrandada: orinar con más facilidad.','Enlarged prostate: urinate more easily.'], dosis:['0.4 mg']},
+    {n:'Finasterida (Proscar/Propecia)', en:'Finasteride (Proscar/Propecia)', alias:['proscar','propecia','finasteride'], para:['Próstata agrandada (5 mg) o caída del cabello (1 mg).','Enlarged prostate (5 mg) or hair loss (1 mg).'], dosis:['1 mg','5 mg']},
+    {n:'Sildenafil (Viagra)', en:'Sildenafil (Viagra)', alias:['viagra','sildenafil'], para:['Disfunción eréctil. Nunca lo mezcles con nitratos para el corazón.','Erectile dysfunction. Never mix with heart nitrates.'], dosis:['25 mg','50 mg','100 mg']},
+    {n:'Vitamina D3', en:'Vitamin D3', alias:['vitamina d','vitamin d','colecalciferol'], para:['Huesos y defensas cuando hay deficiencia.','Bones and immune system when deficient.'], dosis:['400 IU','1000 IU','2000 IU','5000 IU','50000 IU (semanal)']},
+    {n:'Sulfato ferroso (hierro)', en:'Ferrous sulfate (iron)', alias:['hierro','iron','ferrous'], para:['Anemia por falta de hierro. Puede oscurecer las heces y estreñir.','Iron-deficiency anemia. Can darken stools and cause constipation.'], dosis:['325 mg (65 mg de hierro)']},
+    {n:'Melatonina', en:'Melatonin', alias:['melatonin','melatonina'], para:['Ayudar a conciliar el sueño.','Help fall asleep.'], dosis:['1 mg','3 mg','5 mg','10 mg']},
+  ];
+  let medElegido = null, dosisElegida = '';
+  function buscarMed(){
+    const q = document.getElementById('medBuscar').value.trim().toLowerCase();
+    const sug = document.getElementById('medSugerencias');
+    medElegido = null; dosisElegida = '';
+    document.getElementById('medInfo').innerHTML = '';
+    if (q.length < 2) { sug.innerHTML=''; return; }
+    const hits = MEDS_DB.filter(m => m.n.toLowerCase().includes(q) || m.en.toLowerCase().includes(q) || m.alias.some(a=>a.includes(q))).slice(0,6);
+    if (!hits.length) {
+      sug.innerHTML = '<div class="item"><p>'+T('Ese medicamento aún no está en nuestra lista. No queremos adivinar: pregunta a tu farmacia para qué es, y escríbelo igual en tu lista con el botón de abajo.','That medication is not on our list yet. We do not want to guess: ask your pharmacy what it is for, and you can still add it to your list below.')+'</p></div>';
+      return;
+    }
+    sug.innerHTML = hits.map(m =>
+      `<button class="card" style="width:100%;margin-bottom:8px" onclick="elegirMed('${esc(m.n)}')"><h3 style="margin:0">💊 ${en?esc(m.en):esc(m.n)}</h3></button>`).join('');
+  }
+  function elegirMed(nombre){
+    medElegido = MEDS_DB.find(m => m.n === nombre);
+    dosisElegida = '';
+    document.getElementById('medSugerencias').innerHTML = '';
+    document.getElementById('medBuscar').value = en ? medElegido.en : medElegido.n;
+    pintarInfoMed();
+  }
+  function elegirDosis(d){ dosisElegida = d; pintarInfoMed(); }
+  function pintarInfoMed(){
+    if (!medElegido) return;
+    const m = medElegido;
+    document.getElementById('medInfo').innerHTML =
+      `<div class="item" style="border-color:#0e7c66;border-width:1.5px">
+        <h4>💊 ${en?esc(m.en):esc(m.n)}</h4>
+        <p><b>${T('Para qué es:','What it is for:')}</b> ${en?m.para[1]:m.para[0]}</p>
+        <p style="margin-top:10px"><b>${T('Presentaciones que existen — toca la tuya:','Strengths that exist — tap yours:')}</b></p>
+        <p>${m.dosis.map(d=>`<button onclick="elegirDosis('${esc(d)}')" style="margin:4px 4px 0 0;padding:9px 14px;border-radius:999px;border:1.5px solid #0e7c66;cursor:pointer;font-size:14px;font-weight:700;${dosisElegida===d?'background:#0e7c66;color:#fff':'background:#fff;color:#0a5c4c'}">${esc(d)}</button>`).join('')}</p>
+        <p class="fuente">${T('Información general educativa. Tu dosis es la que dice tu receta; nunca la cambies por tu cuenta.','General educational information. Your dose is the one on your prescription; never change it on your own.')}</p>
+      </div>`;
+  }
   function agregarMed(){
-    const n = document.getElementById('medNombre').value.trim();
-    if (!n) return;
+    const texto = document.getElementById('medBuscar').value.trim();
+    if (!texto) return;
     const meds = store.get('meds', []);
-    meds.push({n, p:document.getElementById('medPara').value.trim() || T('Pregunta a tu farmacia','Ask your pharmacy'), h:document.getElementById('medHora').value.trim()});
+    if (medElegido) {
+      meds.push({n:(en?medElegido.en:medElegido.n) + (dosisElegida ? ' ' + dosisElegida : ''),
+                 p: en?medElegido.para[1]:medElegido.para[0],
+                 h: document.getElementById('medHora').value.trim()});
+    } else {
+      meds.push({n:texto, p:T('Pregunta a tu farmacia para qué es','Ask your pharmacy what it is for'), h:document.getElementById('medHora').value.trim()});
+    }
     store.set('meds', meds);
-    ['medNombre','medPara','medHora'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('medBuscar').value=''; document.getElementById('medHora').value='';
+    document.getElementById('medInfo').innerHTML=''; document.getElementById('medSugerencias').innerHTML='';
+    medElegido = null; dosisElegida = '';
     pintarMeds();
+    window.scrollTo(0,0);
   }
   function borrarMed(i){ const m = store.get('meds', []); m.splice(i,1); store.set('meds', m); pintarMeds(); }
 
