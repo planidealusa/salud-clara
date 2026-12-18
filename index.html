@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salud Clara — Tu salud, explicada en tu idioma</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { background: #eef4f2; color: #17352e; }
+  .phone { max-width: 430px; margin: 0 auto; min-height: 100vh; background: #fbfdfc; display: flex; flex-direction: column; }
+  header { background: linear-gradient(135deg, #0e7c66, #0a5c4c); color: #fff; padding: 22px 20px 18px; }
+  header h1 { font-size: 26px; letter-spacing: .2px; }
+  header p { font-size: 14px; opacity: .92; margin-top: 2px; }
+  .lang { float: right; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); color: #fff;
+          border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+  main { flex: 1; padding: 18px 16px 90px; }
+  .aviso { background: #fff7e6; border: 1px solid #f0d9a0; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.45; margin-bottom: 16px; }
+  .seccion { font-size: 13px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #0a5c4c; margin: 20px 2px 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { background: #fff; border: 1px solid #dcebe5; border-radius: 16px; padding: 16px 14px; cursor: pointer;
+          box-shadow: 0 2px 8px rgba(14,124,102,.06); text-align: left; }
+  .card:active { transform: scale(.98); }
+  .card .ico { font-size: 28px; }
+  .card h3 { font-size: 15.5px; margin: 8px 0 4px; }
+  .card p { font-size: 12.5px; color: #5a7269; line-height: 1.4; }
+  .card.nueva { border-color: #0e7c66; border-width: 1.5px; }
+  .badge { display: inline-block; background: #0e7c66; color: #fff; font-size: 10px; font-weight: 800;
+           padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .back { background: none; border: none; color: #0e7c66; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 12px; }
+  h2 { font-size: 21px; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #5a7269; margin-bottom: 16px; line-height: 1.45; }
+  .item { background: #fff; border: 1px solid #dcebe5; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+  .item .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .item h4 { font-size: 15.5px; }
+  .valor { font-weight: 700; font-size: 16px; }
+  .ok { color: #0e7c66; } .alto { color: #c2570b; }
+  .item p { font-size: 13.5px; color: #41635a; line-height: 1.5; margin-top: 6px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-top: 8px; }
+  .tag.ok { background: #e2f4ee; } .tag.alto { background: #fdeeda; }
+  .hora { font-size: 13px; font-weight: 700; color: #0e7c66; }
+  .btn { display: block; width: 100%; background: #0e7c66; color: #fff; border: none; border-radius: 14px;
+         padding: 15px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 14px; }
+  .btn.wa { background: #25a35a; }
+  .fuente { font-size: 12px; color: #7b948b; margin-top: 14px; line-height: 1.5; }
+  footer { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px;
+           background: #fff; border-top: 1px solid #dcebe5; padding: 10px 16px; font-size: 12px; color: #5a7269; text-align: center; }
+  .ejemplo { background: #eef4f2; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; color: #41635a; margin-bottom: 14px; }
+  .fila { display: flex; justify-content: space-between; font-size: 14px; padding: 7px 0; border-bottom: 1px dashed #dcebe5; }
+  .fila:last-child { border-bottom: none; font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <button class="lang" onclick="toggleLang()" id="langBtn">EN</button>
+    <h1><img src="logo.png" alt="" style="width:38px;height:38px;border-radius:10px;vertical-align:-9px;margin-right:8px" onerror="this.remove()">Salud Clara</h1>
+    <p id="tagline">Tu salud, explicada en tu idioma.</p>
+  </header>
+  <main>
+    <!-- INICIO -->
+    <section id="home" class="screen active">
+      <div class="aviso" id="aviso">⚠️ <b>Educación, no diagnóstico.</b> Salud Clara te ayuda a entender tu salud. No reemplaza a tu doctor. Si tienes una emergencia, llama al <b>911</b>.</div>
+
+      <div class="seccion" id="s1">Entiende tu salud</div>
+      <div class="grid">
+        <button class="card" onclick="go('labs')"><div class="ico">🧪</div><h3 id="c1t">Mis laboratorios</h3><p id="c1p">Tus resultados explicados en palabras simples.</p></button>
+        <button class="card" onclick="go('meds')"><div class="ico">💊</div><h3 id="c2t">Mis medicamentos</h3><p id="c2p">Cada pastilla: para qué es y a qué hora.</p></button>
+        <button class="card" onclick="go('cita')"><div class="ico">🗓️</div><h3 id="c3t">Prepara tu cita</h3><p id="c3p">Las preguntas clave para tu doctor.</p></button>
+        <button class="card" onclick="go('glosario')"><div class="ico">📖</div><h3 id="c4t">Glosario simple</h3><p id="c4p">Palabras médicas sin tecnicismos.</p></button>
+      </div>
+
+      <div class="seccion" id="s2">Tu salud y tu seguro</div>
+      <div class="grid">
+        <button class="card nueva" onclick="go('factura')"><div class="ico">🧾</div><h3 id="c5t">¿Esto lo cubre mi plan?<span class="badge">NUEVO</span></h3><p id="c5p">Tu factura y tu EOB, explicados con tus números.</p></button>
+        <button class="card nueva" onclick="go('prevencion')"><div class="ico">✅</div><h3 id="c6t">Prevención ya pagada<span class="badge">NUEVO</span></h3><p id="c6p">Chequeos y vacunas que tu plan cubre sin costo.</p></button>
+        <button class="card nueva" onclick="go('donde')"><div class="ico">🧭</div><h3 id="c7t">¿A dónde voy?<span class="badge">NUEVO</span></h3><p id="c7p">Emergencias, urgencias, telemedicina o tu clínica.</p></button>
+        <button class="card nueva" onclick="go('derechos')"><div class="ico">⚖️</div><h3 id="c8t">Conoce tus derechos<span class="badge">NUEVO</span></h3><p id="c8p">Intérprete gratis y más derechos que casi nadie conoce.</p></button>
+      </div>
+
+      <div class="seccion" id="s3">Para ti y tu familia</div>
+      <div class="grid">
+        <button class="card nueva" onclick="go('cuidador')"><div class="ico">👨‍👩‍👧</div><h3 id="c9t">Modo cuidador<span class="badge">NUEVO</span></h3><p id="c9p">Acompaña a tus padres: medicamentos, citas y pasos.</p></button>
+        <button class="card nueva" onclick="go('whatsapp')"><div class="ico">🎙️</div><h3 id="c10t">Voz y WhatsApp<span class="badge">NUEVO</span></h3><p id="c10p">Manda una nota de voz o una foto. Te respondemos en audio.</p></button>
+      </div>
+
+      <p class="fuente" id="fuenteHome">Fuentes oficiales: MedlinePlus (NIH), CDC y FDA. Prototipo v2 con datos de ejemplo.</p>
+    </section>
+
+    <!-- LABORATORIOS -->
+    <section id="labs" class="screen">
+      <button class="back" onclick="go('home')">← Volver</button>
+      <h2>🧪 Mis laboratorios</h2>
+      <p class="sub">Sube una foto de tus resultados o escríbelos. Te explicamos cada valor.</p>
+      <div class="ejemplo">Ejemplo de cómo se vería:</div>
+      <div class="item">
+        <div class="top"><h4>Glucosa (azúcar en sangre)</h4><span class="valor alto">118 mg/dL</span></div>
+        <span class="tag alto">UN POCO ALTA</span>
+        <p>Es el azúcar en tu sangre en ayunas. Lo normal es menos de 100. Entre 100 y 125 se llama «prediabetes»: una señal de aviso, no una sentencia. Con comida, movimiento y seguimiento, muchas personas lo revierten.</p>
+        <p><b>Pregúntale a tu doctor:</b> «¿Necesito repetir la prueba? ¿Qué cambios me recomienda primero?»</p>
+      </div>
+      <div class="item">
+        <div class="top"><h4>Colesterol total</h4><span class="valor ok">182 mg/dL</span></div>
+        <span class="tag ok">EN RANGO</span>
+        <p>Es la grasa que circula en tu sangre. Menos de 200 se considera deseable. El tuyo está bien; sigue con tus chequeos anuales.</p>
+      </div>
+      <button class="btn">📷 Subir foto de mis resultados</button>
+      <p class="fuente">Explicaciones basadas en MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.). Educación general, no un diagnóstico de tu caso.</p>
+    </section>
+
+    <!-- MEDICAMENTOS -->
+    <section id="meds" class="screen">
+      <button class="back" onclick="go('home')">← Volver</button>
+      <h2>💊 Mis medicamentos</h2>
+      <p class="sub">Cada pastilla clara: para qué es, cuándo tomarla y recordatorios.</p>
+      <div class="ejemplo">Ejemplo de cómo se vería:</div>
+      <div class="item">
+        <div class="top"><h4>Metformina 500 mg</h4><span class="hora">8:00 a.m. · 8:00 p.m.</span></div>
+        <p><b>Para qué:</b> ayuda a controlar el azúcar en sangre. Se toma con comida para cuidar el estómago.</p>
+        <p><b>Si se te olvida una dosis:</b> revisa la etiqueta de tu medicamento o pregunta a tu farmacia. Nunca tomes doble.</p>
+      </div>
+      <div class="item">
+        <div class="top"><h4>Lisinopril 10 mg</h4><span class="hora">8:00 a.m.</span></div>
+        <p><b>Para qué:</b> baja la presión arterial y protege el corazón y los riñones.</p>
+        <p><b>Ojo:</b> puede dar tos seca en algunas personas. Si te pasa, coméntalo en tu cita; no lo suspendas por tu cuenta.</p>
+      </div>
+      <button class="btn">➕ Agregar medicamento</button>
+      <p class="fuente">Nunca cambies ni suspendas un medicamento sin hablar con tu doctor o farmacéutico.</p>
+    </section>
+
+    <!-- CITA -->
+    <section id="cita" class="screen">
+      <button class="back" onclick="go('home')">← Volver</button>
+      <h2>🗓️ Prepara tu cita</h2>
+      <p class="sub">Anota tus síntomas durante la semana y llega con tus preguntas listas.</p>
+      <div class="ejemplo">Ejemplo de preguntas generadas para ti:</div>
+      <div class="item"><p>1. Mi glucosa salió 118. ¿Es prediabetes? ¿Qué hago primero?</p></div>
+      <div class="item"><p>2. La metformina me cae pesada. ¿Hay otra forma de tomarla?</p></div>
+      <div class="item"><p>3. ¿Qué chequeos me tocan este año según mi edad?</p></div>
+      <div class="item"><p>4. ¿Cuándo debo volver y qué análisis traigo?</p></div>
+      <button class="btn">📋 Crear resumen para mostrar al doctor</button>
+    </section>
+
+    <!-- GLOSARIO -->
+    <section id="glosario" class="screen">
+      <button class="back" onclick="go('home')">← Volver</button>
+      <h2>📖 Glosario simple</h2>
+      <p class="sub">Las palabras de tus cartas y resultados, sin tecnicismos.</p>
+      <div class="item"><h4>Prediabetes</h4><p>El azúcar en sangre está más alta de lo normal, pero aún no es diabetes. Es una señal de aviso a tiempo.</p></div>
+      <div class="item"><h4>EOB (Explanation of Benefits)</h4><p>El papel que te manda el seguro explicando qué pagó y qué te toca a ti. <b>No es una factura.</b></p></div>
+      <div class="item"><h4>Deducible</h4><p>Lo que pagas tú primero cada año antes de que el seguro empiece a compartir el costo.</p></div>
+      <div class="item"><h4>Referido (referral)</h4><p>Cuando tu doctor te envía con un especialista. Algunos planes lo exigen para cubrir la visita.</p></div>
+      <p class="fuente">Definiciones basadas en MedlinePlus (NIH) y HealthCare.gov.</p>
+    </section>
+
+    <!-- FACTURA / EOB -->
+    <section id="factura" class="screen">
+      <button class="back" onclick="go('home')">← Volver</button>
+      <h2>🧾 ¿Esto lo cubre mi plan?</h2>
+      <p class="sub">Sube una foto de tu factura o de tu EOB y te lo explicamos con tus números, línea por línea.</p>
+      <div class="ejemplo">Ejemplo de cómo se vería:</div>
+      <div class="item">
+        <h4>Visita a urgencias (urgent care) — 2 dic</h4>
+        <div class="fila"><span>La clínica cobró</span><span>$240</span></div>
+        <div class="fila"><span>Tu plan negoció y pagó</span><span>−$165</span></div>
+        <div class="fila"><span>Tu copago de urgencias</span><span>$75</span></div>
+        <div class="fila"><span>Lo que debes tú</span><span>$75</span></div>
+        <p>Esto es normal: tu plan tiene copago fijo de $75 para urgencias. <b>Si te llega una factura por más de $75 por esta visita, no la pagues todavía</b> — puede ser un error, y te ayudamos a revisarla.</p>
+      </div>
+      <button class="btn">📷 Subir foto de mi factura o EOB</button>
+      <p class="fuente">Explicación educativa según los datos de tu plan. Ante una duda de cobro, confirma con tu aseguradora.</p>
+    </section>
+
+    <!-- PREVENCIÓN -->
+    <section id="prevencion" class="screen">
+      <button class="back" onclick="go('home')">← Volver</button>
+      <h2>✅ Prevención ya pagada</h2>
+      <p class="sub">Estos chequeos tu plan los cubre sin costo para ti. Ya los pagaste con tu prima: úsalos.</p>
+      <div class="ejemplo">Ejemplo según tu edad y tu plan:</div>
+      <div class="item"><div class="top"><h4>Chequeo anual (visita preventiva)</h4><span class="valor ok">$0</span></div><p>Una vez al año con tu doctor primario. Incluye presión, peso y conversación de riesgos.</p></div>
+      <div class="item"><div class="top"><h4>Prueba de diabetes (A1C)</h4><span class="valor ok">$0</span></div><p>Con tu glucosa en 118, esta prueba te toca. Pídela en tu chequeo anual.</p></div>
+      <div class="item"><div class="top"><h4>Vacuna contra la gripe</h4><span class="valor ok">$0</span></div><p>En tu farmacia o clínica, sin cita en la mayoría de los lugares.</p></div>
+      <div class="item"><div class="top"><h4>Colonoscopy (desde los 45)</h4><span class="valor ok">$0</span></div><p>Detecta cáncer de colon a tiempo. Pregunta en tu próxima cita cuándo te toca.</p></div>
+      <p class="fuente">Cobertura preventiva según la Ley de Cuidado de Salud (ACA) y tu plan. Confirma tu red de proveedores.</p>
+    </section>
+
+    <!-- ¿A DÓNDE VOY? -->
+    <section id="donde" class="screen">
+      <button class="back" onclick="go('home')">← Volver</button>
+      <h2>🧭 ¿A dónde voy?</h2>
+      <p class="sub">Escoger bien te ahorra dinero y sustos. Esto no es consejo médico: es orientación general.</p>
+      <div class="item"><h4>🚨 Emergencias — llama al 911</h4><p>Dolor o presión en el pecho, dificultad para respirar, signos de derrame (cara caída, brazo débil, habla rara), sangrado fuerte, desmayo. <b>No manejes tú: llama al 911.</b></p></div>
+      <div class="item"><h4>🏥 Urgencias (urgent care)</h4><p>Fiebre alta, infección de oído o garganta, cortada pequeña, torcedura. Más rápido y más barato que emergencias.</p></div>
+      <div class="item"><h4>📱 Telemedicina</h4><p>Resfriado, alergias, renovar una receta, preguntas rápidas. Desde tu casa, a veces $0 con tu plan.</p></div>
+      <div class="item"><h4>🩺 Tu clínica (doctor primario)</h4><p>Chequeos, resultados, síntomas que llevan días, todo lo que no es urgente. Es quien mejor te conoce.</p></div>
+    </section>
+
+    <!-- DERECHOS -->
+    <section id="derechos" class="screen">
+      <button class="back" onclick="go('home')">← Volver</button>
+      <h2>⚖️ Conoce tus derechos</h2>
+      <p class="sub">Derechos que ya tienes y que casi nadie te explica.</p>
+      <div class="item"><h4>🗣️ Intérprete gratis</h4><p>La clínica y el hospital <b>deben darte un intérprete sin costo</b>. No tienes que llevar uno, pagarlo ni depender de un hijo o familiar. Pídelo al hacer la cita: <i>«I need a Spanish interpreter, please.»</i></p></div>
+      <div class="item"><h4>📄 Tus resultados son tuyos</h4><p>Puedes pedir copia de tus análisis y tu historial médico. Nadie te lo puede negar por deber dinero.</p></div>
+      <div class="item"><h4>🧾 Factura sorpresa</h4><p>Si fuiste a un hospital de tu red, en muchos casos no te pueden cobrar de más por un doctor fuera de red que te atendió allí. Si te pasa, pregunta antes de pagar.</p></div>
+      <div class="item"><h4>🔒 Tu información es privada</h4><p>Tu información de salud no se comparte sin tu permiso, salvo excepciones que marca la ley.</p></div>
+      <p class="fuente">Información general basada en HHS y la Sección 1557 de la ACA. No es asesoría legal.</p>
+    </section>
+
+    <!-- CUIDADOR -->
+    <section id="cuidador" class="screen">
+      <button class="back" onclick="go('home')">← Volver</button>
+      <h2>👨‍👩‍👧 Modo cuidador</h2>
+      <p class="sub">Si acompañas a tu mamá o tu papá, con su permiso puedes ver lo importante y ayudar sin adivinar.</p>
+      <div class="ejemplo">Ejemplo: estás cuidando a tu mamá, Rosa.</div>
+      <div class="item"><h4>💊 Medicamentos de Rosa</h4><p>Losartán 50 mg — 8:00 a.m. ✅ tomada hoy<br>Metformina 500 mg — 8:00 a.m. y 8:00 p.m.</p></div>
+      <div class="item"><h4>🗓️ Próxima cita</h4><p>Cardiología — martes 23 dic, 10:30 a.m.<br>Recuerda pedir intérprete y llevar su lista de medicamentos.</p></div>
+      <div class="item"><h4>📌 Pasos pendientes</h4><p>• Recoger receta en la farmacia (vence el viernes)<br>• Preguntar por la vacuna contra la gripe</p></div>
+      <button class="btn">➕ Invitar a un familiar</button>
+      <p class="fuente">El paciente autoriza quién ve su información y puede quitar el permiso cuando quiera.</p>
+    </section>
+
+    <!-- WHATSAPP / VOZ -->
+    <section id="whatsapp" class="screen">
+      <button class="back" onclick="go('home')">← Volver</button>
+      <h2>🎙️ Voz y WhatsApp primero</h2>
+      <p class="sub">¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en audio, en tu idioma.</p>
+      <div class="item"><h4>Así funciona</h4><p>1. Mandas una foto de tu resultado o una nota de voz con tu pregunta.<br>2. Te respondemos con un audio claro y letra grande.<br>3. Si es algo urgente, te decimos que llames al 911 o a tu doctor.</p></div>
+      <div class="item"><h4>🔊 Escuchar en voz alta</h4><p>Toda la app se puede escuchar. Letra grande siempre, sin menús escondidos.</p></div>
+      <button class="btn wa">💬 Abrir WhatsApp</button>
+      <p class="fuente">Tus datos de salud no se venden ni se comparten con anunciantes.</p>
+    </section>
+  </main>
+  <footer id="footer">Salud Clara · Educación en salud, no diagnóstico · Emergencias: 911</footer>
+</div>
+<script>
+  function go(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+  let en=false;
+  const ES = {
+    tagline:'Tu salud, explicada en tu idioma.',
+    aviso:'⚠️ <b>Educación, no diagnóstico.</b> Salud Clara te ayuda a entender tu salud. No reemplaza a tu doctor. Si tienes una emergencia, llama al <b>911</b>.',
+    s1:'Entiende tu salud', s2:'Tu salud y tu seguro', s3:'Para ti y tu familia',
+    c1t:'Mis laboratorios', c1p:'Tus resultados explicados en palabras simples.',
+    c2t:'Mis medicamentos', c2p:'Cada pastilla: para qué es y a qué hora.',
+    c3t:'Prepara tu cita', c3p:'Las preguntas clave para tu doctor.',
+    c4t:'Glosario simple', c4p:'Palabras médicas sin tecnicismos.',
+    c5t:'¿Esto lo cubre mi plan?', c5p:'Tu factura y tu EOB, explicados con tus números.',
+    c6t:'Prevención ya pagada', c6p:'Chequeos y vacunas que tu plan cubre sin costo.',
+    c7t:'¿A dónde voy?', c7p:'Emergencias, urgencias, telemedicina o tu clínica.',
+    c8t:'Conoce tus derechos', c8p:'Intérprete gratis y más derechos que casi nadie conoce.',
+    c9t:'Modo cuidador', c9p:'Acompaña a tus padres: medicamentos, citas y pasos.',
+    c10t:'Voz y WhatsApp', c10p:'Manda una nota de voz o una foto. Te respondemos en audio.',
+    fuenteHome:'Fuentes oficiales: MedlinePlus (NIH), CDC y FDA. Prototipo v2 con datos de ejemplo.',
+    footer:'Salud Clara · Educación en salud, no diagnóstico · Emergencias: 911'
+  };
+  const EN = {
+    tagline:'Your health, explained in your language.',
+    aviso:'⚠️ <b>Education, not diagnosis.</b> Salud Clara helps you understand your health. It does not replace your doctor. In an emergency, call <b>911</b>.',
+    s1:'Understand your health', s2:'Your health and your insurance', s3:'For you and your family',
+    c1t:'My lab results', c1p:'Your results explained in simple words.',
+    c2t:'My medications', c2p:'Each pill: what it is for and when.',
+    c3t:'Prepare your visit', c3p:'The key questions for your doctor.',
+    c4t:'Simple glossary', c4p:'Medical words without jargon.',
+    c5t:'Does my plan cover this?', c5p:'Your bill and your EOB, explained with your numbers.',
+    c6t:'Prevention already paid', c6p:'Checkups and vaccines your plan covers at no cost.',
+    c7t:'Where do I go?', c7p:'Emergency, urgent care, telehealth or your clinic.',
+    c8t:'Know your rights', c8p:'Free interpreter and other rights few people know.',
+    c9t:'Caregiver mode', c9p:'Help your parents: medications, visits and next steps.',
+    c10t:'Voice and WhatsApp', c10p:'Send a voice note or a photo. We reply by audio.',
+    fuenteHome:'Official sources: MedlinePlus (NIH), CDC and FDA. Prototype v2 with sample data.',
+    footer:'Salud Clara · Health education, not diagnosis · Emergencies: 911'
+  };
+  function toggleLang(){
+    en=!en;
+    document.getElementById('langBtn').textContent = en?'ES':'EN';
+    const d = en?EN:ES;
+    Object.keys(d).forEach(id=>{
+      const el=document.getElementById(id);
+      if(!el) return;
+      if(id==='aviso') el.innerHTML=d[id];
+      else if(id.endsWith('t') && id.length<=4 && el.querySelector('.badge')) el.innerHTML=d[id]+'<span class="badge">'+(en?'NEW':'NUEVO')+'</span>';
+      else el.textContent=d[id];
+    });
+  }
+</script>
+</body>
+</html>
