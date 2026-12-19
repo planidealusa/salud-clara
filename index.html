@@ -331,7 +331,7 @@
     </section>
   </main>
   <a href="tel:911" style="position:fixed;bottom:52px;right:calc(50% - 205px);z-index:50;background:#c62828;color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">🚨 911</a>
-  <footer data-es="Salud Clara v11 · Educación en salud, no diagnóstico · Emergencias: 911" data-en="Salud Clara v11 · Health education, not diagnosis · Emergencies: 911">Salud Clara v11 · Educación en salud, no diagnóstico · Emergencias: 911</footer>
+  <footer data-es="Salud Clara v12 · Educación en salud, no diagnóstico · Emergencias: 911" data-en="Salud Clara v12 · Health education, not diagnosis · Emergencies: 911">Salud Clara v12 · Educación en salud, no diagnóstico · Emergencias: 911</footer>
 </div>
 <script>
   let en = false;
@@ -494,6 +494,14 @@
 
   /* ---------- Medicamentos ---------- */
   function pintarMeds(){
+    // Limpieza única: quitar medicinas/pasos de ejemplo guardados por versiones anteriores
+    if (!store.get('limpio_v11', false)) {
+      const m0 = store.get('meds', []);
+      if (m0.length===2 && m0[0].n==='Metformina 500 mg' && m0[1].n==='Lisinopril 10 mg') store.set('meds', []);
+      const p0 = store.get('pasos', []);
+      if (p0.length===2 && /A1C/.test(p0[0].t) && /farmacia|pharmacy/.test(p0[1].t)) store.set('pasos', []);
+      store.set('limpio_v11', true);
+    }
     const lista = store.get('meds', []);
     document.getElementById('medLista').innerHTML = lista.map((m,i)=>
       `<div class="item"><button class="borrar" onclick="borrarMed(${i})">✕</button>
