@@ -75,6 +75,8 @@
     <!-- INICIO -->
     <section id="home" class="screen active">
       <div class="aviso" data-es="⚠️ <b>Educación, no diagnóstico.</b> Salud Clara te ayuda a entender tu salud. No reemplaza a tu doctor. Si tienes una emergencia, llama al <b>911</b>." data-en="⚠️ <b>Education, not diagnosis.</b> Salud Clara helps you understand your health. It does not replace your doctor. In an emergency, call <b>911</b>.">⚠️ <b>Educación, no diagnóstico.</b> Salud Clara te ayuda a entender tu salud. No reemplaza a tu doctor. Si tienes una emergencia, llama al <b>911</b>.</div>
+      <button class="btn wa" onclick="compartirApp()" data-es="📤 Compartir Salud Clara con tu familia" data-en="📤 Share Salud Clara with your family">📤 Compartir Salud Clara con tu familia</button>
+      <div id="compartirMsg"></div>
 
       <div class="seccion" data-es="Entiende tu salud" data-en="Understand your health">Entiende tu salud</div>
       <div class="grid">
@@ -333,7 +335,7 @@
     </section>
   </main>
   <a href="tel:911" style="position:fixed;bottom:52px;right:calc(50% - 205px);z-index:50;background:#c62828;color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">🚨 911</a>
-  <footer data-es="Salud Clara v9 · Educación en salud, no diagnóstico · Emergencias: 911" data-en="Salud Clara v9 · Health education, not diagnosis · Emergencies: 911">Salud Clara v9 · Educación en salud, no diagnóstico · Emergencias: 911</footer>
+  <footer data-es="Salud Clara v10 · Educación en salud, no diagnóstico · Emergencias: 911" data-en="Salud Clara v10 · Health education, not diagnosis · Emergencies: 911">Salud Clara v10 · Educación en salud, no diagnóstico · Emergencias: 911</footer>
 </div>
 <script>
   let en = false;
@@ -791,6 +793,25 @@
     if (sexo === 'm' && edad >= 65) lista.push([T('Aneurisma de aorta (una vez, si fumaste)','Aortic aneurysm screening (once, if you smoked)'), T('Pregunta en tu chequeo anual.','Ask at your annual checkup.')]);
     out.innerHTML = lista.map(([t,d]) =>
       `<div class="item"><div class="top"><h4>${t}</h4><span class="valor ok">$0</span></div><p>${d}</p></div>`).join('');
+  }
+
+  /* ---------- Compartir ---------- */
+  async function compartirApp(){
+    const url = 'https://planidealusa.github.io/salud-clara/';
+    const texto = T('Salud Clara: tu salud, explicada en tu idioma. Entiende tus laboratorios, tus medicamentos y tu seguro, en español e inglés. Gratis: ',
+                    'Salud Clara: your health, explained in your language. Understand your lab results, medications and insurance, in Spanish and English. Free: ');
+    if (navigator.share) {
+      try { await navigator.share({title:'Salud Clara', text:texto, url}); return; } catch(e) { if (e.name==='AbortError') return; }
+    }
+    // Sin menú de compartir: WhatsApp directo y copiar enlace
+    document.getElementById('compartirMsg').innerHTML =
+      '<a class="btn wa" style="display:block;text-align:center;text-decoration:none" target="_blank" href="https://wa.me/?text='+encodeURIComponent(texto+url)+'">'+T('💬 Compartir por WhatsApp','💬 Share on WhatsApp')+'</a>' +
+      '<button class="btn suave" onclick="copiarEnlace()">'+T('🔗 Copiar el enlace','🔗 Copy the link')+'</button>';
+  }
+  async function copiarEnlace(){
+    try { await navigator.clipboard.writeText('https://planidealusa.github.io/salud-clara/');
+      document.getElementById('compartirMsg').innerHTML = '<div class="item"><p>✅ '+T('Enlace copiado. Pégalo donde quieras.','Link copied. Paste it anywhere.')+'</p></div>';
+    } catch(e) {}
   }
 
   /* ---------- WhatsApp ---------- */
