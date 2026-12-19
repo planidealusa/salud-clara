@@ -169,6 +169,7 @@
         <input id="citaTexto" placeholder="Me duele la rodilla al subir escaleras">
         <button class="btn" onclick="agregarCita()" data-es="➕ Agregar a mi lista" data-en="➕ Add to my list">➕ Agregar a mi lista</button>
       </div>
+      <div id="citaAlarma"></div>
       <div id="citaLista"></div>
       <div class="item"><h4 data-es="Preguntas que casi siempre ayudan" data-en="Questions that almost always help">Preguntas que casi siempre ayudan</h4>
         <p data-es="1. ¿Qué chequeos me tocan este año según mi edad?<br>2. ¿Este medicamento tiene genérico más barato?<br>3. ¿Cuándo debo volver y qué análisis traigo?<br>4. ¿Qué señales me deben hacer llamar antes?" data-en="1. What checkups do I need this year for my age?<br>2. Does this medication have a cheaper generic?<br>3. When should I come back and what tests should I bring?<br>4. What warning signs should make me call sooner?">1. ¿Qué chequeos me tocan este año según mi edad?<br>2. ¿Este medicamento tiene genérico más barato?<br>3. ¿Cuándo debo volver y qué análisis traigo?<br>4. ¿Qué señales me deben hacer llamar antes?</p></div>
@@ -214,6 +215,10 @@
         <input id="tjAlergias" placeholder="Penicilina / Penicillin">
         <label data-es="Condiciones importantes" data-en="Important conditions">Condiciones importantes</label>
         <input id="tjCond" placeholder="Diabetes, presión alta / High blood pressure">
+        <label data-es="Seguro médico (plan y número de miembro)" data-en="Health insurance (plan and member number)">Seguro médico (plan y número de miembro)</label>
+        <input id="tjSeguro" placeholder="Oscar / Medicare · ID 123456">
+        <label data-es="Tu doctor (nombre y teléfono)" data-en="Your doctor (name and phone)">Tu doctor (nombre y teléfono)</label>
+        <input id="tjDoctor" placeholder="Dra. Pérez · 813-555-0200">
         <label data-es="Contacto de emergencia (nombre y teléfono)" data-en="Emergency contact (name and phone)">Contacto de emergencia (nombre y teléfono)</label>
         <input id="tjContacto" placeholder="Ana González · 813-555-0100">
         <button class="btn" onclick="guardarTarjeta()" data-es="Guardar mi tarjeta" data-en="Save my card">Guardar mi tarjeta</button>
@@ -295,29 +300,20 @@
     <section id="revision" class="screen">
       <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
       <h2>🔄 <span data-es="Revisión anual" data-en="Annual review">Revisión anual</span></h2>
-      <p class="sub" data-es="Antes de renovar tu plan, mira cómo lo usaste este año. Así decides con datos, no con miedo." data-en="Before renewing your plan, look at how you used it this year. Decide with data, not fear.">Antes de renovar tu plan, mira cómo lo usaste este año. Así decides con datos, no con miedo.</p>
-      <div class="ejemplo" data-es="Ejemplo de tu resumen del año:" data-en="Example of your year summary:">Ejemplo de tu resumen del año:</div>
-      <div class="item">
-        <div class="fila"><span data-es="Visitas al doctor primario" data-en="Primary care visits">Visitas al doctor primario</span><span>3</span></div>
-        <div class="fila"><span data-es="Chequeo preventivo usado" data-en="Preventive checkup used">Chequeo preventivo usado</span><span>✅</span></div>
-        <div class="fila"><span data-es="Urgencias" data-en="Urgent care">Urgencias</span><span>1</span></div>
-        <div class="fila"><span data-es="Medicamentos mensuales" data-en="Monthly medications">Medicamentos mensuales</span><span>2</span></div>
-        <div class="fila"><span data-es="Pagaste de tu bolsillo" data-en="You paid out of pocket">Pagaste de tu bolsillo</span><span>$310</span></div>
-        <div class="fila"><span data-es="Tu plan pagó por ti" data-en="Your plan paid for you">Tu plan pagó por ti</span><span>$2,840</span></div>
-      </div>
-      <div class="item"><p data-es="Con este resumen, tu agente puede decirte si tu plan sigue siendo el correcto o si otro te conviene más en la inscripción abierta." data-en="With this summary, your agent can tell you whether your plan is still right or another fits better during open enrollment.">Con este resumen, tu agente puede decirte si tu plan sigue siendo el correcto o si otro te conviene más en la inscripción abierta.</p></div>
+      <div class="item"><h4 data-es="Próximamente" data-en="Coming soon">Próximamente</h4>
+      <p data-es="Estamos preparando tu resumen del año: visitas, chequeo preventivo, medicamentos y cuánto pagaste de tu bolsillo, para decidir tu plan con datos antes de renovar." data-en="We are preparing your year summary: visits, preventive checkup, medications and how much you paid out of pocket, so you can decide your plan with data before renewing.">Estamos preparando tu resumen del año: visitas, chequeo preventivo, medicamentos y cuánto pagaste de tu bolsillo, para decidir tu plan con datos antes de renovar.</p></div>
+      <div class="item"><p data-es="Mientras tanto, tu agente puede revisar tu plan contigo gratis, en español: si tu plan sigue siendo el correcto o si otro te conviene más." data-en="Meanwhile, your agent can review your plan with you for free, in Spanish: whether your plan is still right or another fits better.">Mientras tanto, tu agente puede revisar tu plan contigo gratis, en español: si tu plan sigue siendo el correcto o si otro te conviene más.</p></div>
+      <button class="btn wa" onclick="abrirWhatsApp('factura')" data-es="💬 Revisar mi plan por WhatsApp" data-en="💬 Review my plan on WhatsApp">💬 Revisar mi plan por WhatsApp</button>
     </section>
 
     <!-- CUIDADOR -->
     <section id="cuidador" class="screen">
       <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
       <h2>👨‍👩‍👧 <span data-es="Modo cuidador" data-en="Caregiver mode">Modo cuidador</span></h2>
-      <p class="sub" data-es="Si acompañas a tu mamá o tu papá, con su permiso puedes ver lo importante y ayudar sin adivinar." data-en="If you help your mom or dad, with their permission you can see what matters and help without guessing.">Si acompañas a tu mamá o tu papá, con su permiso puedes ver lo importante y ayudar sin adivinar.</p>
-      <div class="ejemplo" data-es="Ejemplo: estás cuidando a tu mamá, Rosa." data-en="Example: you are caring for your mom, Rosa.">Ejemplo: estás cuidando a tu mamá, Rosa.</div>
-      <div class="item"><h4 data-es="💊 Medicamentos de Rosa" data-en="💊 Rosa's medications">💊 Medicamentos de Rosa</h4><p data-es="Losartán 50 mg — 8:00 a.m. ✅ tomada hoy<br>Metformina 500 mg — 8:00 a.m. y 8:00 p.m." data-en="Losartan 50 mg — 8:00 a.m. ✅ taken today<br>Metformin 500 mg — 8:00 a.m. and 8:00 p.m.">Losartán 50 mg — 8:00 a.m. ✅ tomada hoy<br>Metformina 500 mg — 8:00 a.m. y 8:00 p.m.</p></div>
-      <div class="item"><h4 data-es="🗓️ Próxima cita" data-en="🗓️ Next appointment">🗓️ Próxima cita</h4><p data-es="Cardiología — martes 23 dic, 10:30 a.m.<br>Recuerda pedir intérprete y llevar su lista de medicamentos." data-en="Cardiology — Tuesday Dec 23, 10:30 a.m.<br>Remember to request an interpreter and bring her medication list.">Cardiología — martes 23 dic, 10:30 a.m.<br>Recuerda pedir intérprete y llevar su lista de medicamentos.</p></div>
-      <div class="item"><h4 data-es="📌 Pasos pendientes" data-en="📌 Pending steps">📌 Pasos pendientes</h4><p data-es="• Recoger receta en la farmacia (vence el viernes)<br>• Preguntar por la vacuna contra la gripe" data-en="• Pick up prescription at the pharmacy (expires Friday)<br>• Ask about the flu vaccine">• Recoger receta en la farmacia (vence el viernes)<br>• Preguntar por la vacuna contra la gripe</p></div>
-      <p class="fuente" data-es="El paciente autoriza quién ve su información y puede quitar el permiso cuando quiera." data-en="The patient authorizes who sees their information and can revoke permission anytime.">El paciente autoriza quién ve su información y puede quitar el permiso cuando quiera.</p>
+      <div class="item"><h4 data-es="Próximamente" data-en="Coming soon">Próximamente</h4>
+      <p data-es="Estamos preparando el modo cuidador: con permiso de tu mamá o tu papá, podrás ver sus medicamentos, su próxima cita y sus pasos pendientes, y ayudar sin adivinar. El paciente autoriza quién ve su información y puede quitar el permiso cuando quiera." data-en="We are preparing caregiver mode: with your mom or dad's permission, you will see their medications, next appointment and pending steps, and help without guessing. The patient authorizes who sees their information and can revoke permission anytime.">Estamos preparando el modo cuidador: con permiso de tu mamá o tu papá, podrás ver sus medicamentos, su próxima cita y sus pasos pendientes, y ayudar sin adivinar. El paciente autoriza quién ve su información y puede quitar el permiso cuando quiera.</p></div>
+      <div class="item"><p data-es="Hoy ya puedes ayudar: comparte Salud Clara con tu familia y armen juntos la lista de medicamentos y la tarjeta de emergencia en su teléfono." data-en="You can help today: share Salud Clara with your family and build the medication list and emergency card together on their phone.">Hoy ya puedes ayudar: comparte Salud Clara con tu familia y armen juntos la lista de medicamentos y la tarjeta de emergencia en su teléfono.</p></div>
+      <button class="btn wa" onclick="compartirApp()" data-es="📤 Compartir Salud Clara con tu familia" data-en="📤 Share Salud Clara with your family">📤 Compartir Salud Clara con tu familia</button>
     </section>
 
     <!-- WHATSAPP / VOZ -->
@@ -325,7 +321,7 @@
       <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
       <h2>🎙️ <span data-es="Voz y WhatsApp primero" data-en="Voice and WhatsApp first">Voz y WhatsApp primero</span></h2>
       <p class="sub" data-es="¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en tu idioma." data-en="Do not like typing? Send a voice note or photo by WhatsApp and we reply in your language.">¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en tu idioma.</p>
-      <div class="item"><h4 data-es="Así funciona" data-en="How it works">Así funciona</h4><p data-es="1. Toca un botón de abajo y se abre tu WhatsApp.<br>2. Manda una <b>nota de voz</b> con tu pregunta o una <b>foto</b> de tu resultado, tu receta o tu factura.<br>3. Te respondemos en tu idioma. Solo compartes lo que tú decidas enviar.<br>4. Si es algo urgente, llama al <b>911</b> o a tu doctor — WhatsApp no es para emergencias." data-en="1. Tap a button below and your WhatsApp opens.<br>2. Send a <b>voice note</b> with your question or a <b>photo</b> of your result, prescription or bill.<br>3. We reply in your language. You only share what you choose to send.<br>4. If it is urgent, call <b>911</b> or your doctor — WhatsApp is not for emergencies.">1. Toca un botón de abajo y se abre tu WhatsApp.<br>2. Manda una <b>nota de voz</b> con tu pregunta o una <b>foto</b> de tu resultado, tu receta o tu factura.<br>3. Te respondemos en tu idioma. Solo compartes lo que tú decidas enviar.<br>4. Si es algo urgente, llama al <b>911</b> o a tu doctor — WhatsApp no es para emergencias.</p></div>
+      <div class="item"><h4 data-es="Así funciona" data-en="How it works">Así funciona</h4><p data-es="1. Toca un botón de abajo y se abre tu WhatsApp.<br>2. Manda una <b>nota de voz</b> con tu pregunta. No envíes fotos de resultados médicos por WhatsApp.<br>3. Te responde <b>un agente con licencia de seguros</b>, en tu idioma. No damos consejo médico. Solo compartes lo que tú decidas enviar.<br>4. Si es algo urgente, llama al <b>911</b> o a tu doctor — WhatsApp no es para emergencias." data-en="1. Tap a button below and your WhatsApp opens.<br>2. Send a <b>voice note</b> with your question. Do not send photos of medical results by WhatsApp.<br>3. A <b>licensed insurance agent</b> replies, in your language. We do not give medical advice. You only share what you choose to send.<br>4. If it is urgent, call <b>911</b> or your doctor — WhatsApp is not for emergencies.">1. Toca un botón de abajo y se abre tu WhatsApp.<br>2. Manda una <b>nota de voz</b> con tu pregunta o una <b>foto</b> de tu resultado, tu receta o tu factura.<br>3. Te respondemos en tu idioma. Solo compartes lo que tú decidas enviar.<br>4. Si es algo urgente, llama al <b>911</b> o a tu doctor — WhatsApp no es para emergencias.</p></div>
       <button class="btn wa" onclick="abrirWhatsApp('general')" data-es="💬 Preguntar por WhatsApp" data-en="💬 Ask on WhatsApp">💬 Preguntar por WhatsApp</button>
       <button class="btn suave" onclick="abrirWhatsApp('medicamento')" data-es="💊 Pregunta sobre un medicamento" data-en="💊 Question about a medication">💊 Pregunta sobre un medicamento</button>
       <button class="btn suave" onclick="abrirWhatsApp('laboratorio')" data-es="🧪 Pregunta sobre mis laboratorios" data-en="🧪 Question about my lab results">🧪 Pregunta sobre mis laboratorios</button>
@@ -335,16 +331,20 @@
     </section>
   </main>
   <a href="tel:911" style="position:fixed;bottom:52px;right:calc(50% - 205px);z-index:50;background:#c62828;color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">🚨 911</a>
-  <footer data-es="Salud Clara v10 · Educación en salud, no diagnóstico · Emergencias: 911" data-en="Salud Clara v10 · Health education, not diagnosis · Emergencies: 911">Salud Clara v10 · Educación en salud, no diagnóstico · Emergencias: 911</footer>
+  <footer data-es="Salud Clara v11 · Educación en salud, no diagnóstico · Emergencias: 911" data-en="Salud Clara v11 · Health education, not diagnosis · Emergencies: 911">Salud Clara v11 · Educación en salud, no diagnóstico · Emergencias: 911</footer>
 </div>
 <script>
   let en = false;
   const T = (es, enTxt) => en ? enTxt : es;
-  function go(id){
+  function go(id, sinHistorial){
     document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     window.scrollTo(0,0);
+    if (!sinHistorial) history.pushState({pantalla:id}, '', '#'+id);
   }
+  window.addEventListener('popstate', e=>{
+    go((e.state && e.state.pantalla) || 'home', true);
+  });
   function toggleLang(){
     en = !en;
     document.getElementById('langBtn').textContent = en ? 'ES' : 'EN';
@@ -468,7 +468,9 @@
         exp = T('Ojo: este valor no fue en ayunas, así que los rangos de ayunas no aplican igual. Después de comer, el azúcar sube normalmente; en general se busca menos de 180 dos horas después de comer. Tu doctor te dirá tu meta según tu caso.','Note: this was not a fasting value, so fasting ranges do not apply the same way. After eating, sugar normally rises; in general, under 180 two hours after eating is the goal. Your doctor will tell you your target.');
       }
     }
-    out.innerHTML = zonaRoja(tipo, v) + `<div class="item"><div class="top"><h4>${en?L.en:L.es}</h4><span class="valor ${clase}">${v} ${L.u}</span></div>
+    const roja = zonaRoja(tipo, v);
+    out.innerHTML = roja ? roja + '<div class="item"><p><b>'+T('Mira el aviso rojo de arriba.','See the red alert above.')+'</b></p></div>'
+      : `<div class="item"><div class="top"><h4>${en?L.en:L.es}</h4><span class="valor ${clase}">${v} ${L.u}</span></div>
       <span class="tag ${clase}">${etiqueta}</span>
       <p>${exp}</p>
       <p><b>${T('Pregúntale a tu doctor:','Ask your doctor:')}</b> «${preg}»</p></div>`;
@@ -482,22 +484,22 @@
     const el = document.getElementById('labHistorial');
     if (!hist.length) { el.innerHTML=''; return; }
     el.innerHTML = '<div class="seccion">'+T('Tus valores guardados','Your saved values')+'</div>' +
-      hist.map(h=>`<div class="item"><div class="top"><h4>${en?LABS[h.tipo].en:LABS[h.tipo].es}</h4><span class="valor">${h.v} ${LABS[h.tipo].u}</span></div><p>${h.fecha}</p></div>`).join('');
+      hist.map((h,i)=>`<div class="item"><button class="borrar" onclick="borrarLab(${i})">✕</button><div class="top"><h4>${en?LABS[h.tipo].en:LABS[h.tipo].es}</h4><span class="valor">${h.v} ${LABS[h.tipo].u}</span></div><p>${h.fecha}</p></div>`).join('');
+  }
+
+  function borrarLab(i){
+    if (!confirm(T('¿Borrar este valor?','Delete this value?'))) return;
+    const h = store.get('labs', []); h.splice(i,1); store.set('labs', h); pintarHistorial();
   }
 
   /* ---------- Medicamentos ---------- */
   function pintarMeds(){
-    const meds = store.get('meds', null);
-    const lista = meds ?? [
-      {n:'Metformina 500 mg', p:T('Controlar el azúcar en sangre','Control blood sugar'), h:'8:00 a.m. · 8:00 p.m.'},
-      {n:'Lisinopril 10 mg', p:T('Bajar la presión arterial','Lower blood pressure'), h:'8:00 a.m.'}
-    ];
+    const lista = store.get('meds', []);
     document.getElementById('medLista').innerHTML = lista.map((m,i)=>
       `<div class="item"><button class="borrar" onclick="borrarMed(${i})">✕</button>
        <div class="top"><h4>${esc(m.n)}</h4><span class="hora">${esc(m.h)}</span></div>
        <p><b>${T('Para qué:','What for:')}</b> ${esc(m.p)}</p></div>`).join('') ||
       '<div class="item"><p>'+T('Aún no tienes medicamentos en tu lista.','No medications on your list yet.')+'</p></div>';
-    if (meds === null) store.set('meds', lista);
   }
   /* Base de medicamentos comunes: para qué es + presentaciones (mg) que existen.
      Información general educativa (MedlinePlus/FDA). Nunca indica qué dosis tomar. */
@@ -649,7 +651,10 @@
     pintarMeds();
     window.scrollTo(0,0);
   }
-  function borrarMed(i){ const m = store.get('meds', []); m.splice(i,1); store.set('meds', m); pintarMeds(); }
+  function borrarMed(i){
+    if (!confirm(T('¿Borrar este medicamento de tu lista?','Remove this medication from your list?'))) return;
+    const m = store.get('meds', []); m.splice(i,1); store.set('meds', m); pintarMeds();
+  }
 
   /* ---------- Cita ---------- */
   function pintarCita(){
@@ -657,9 +662,18 @@
     document.getElementById('citaLista').innerHTML = items.map((t,i)=>
       `<div class="item"><button class="borrar" onclick="borrarCita(${i})">✕</button><p>${i+1}. ${esc(t)}</p></div>`).join('');
   }
+  const ALARMA = ['dolor de pecho','presion en el pecho','me falta el aire','no puedo respirar','desmayo','me desmaye','cara caida','no puedo hablar','brazo debil','adormecido','convulsion','sangrado fuerte','vomito con sangre','chest pain',"can't breathe",'cant breathe','fainted','seizure','numb','bleeding'];
+  const CRISIS = ['quiero morir','hacerme dano','quitarme la vida','suicid','kill myself','want to die'];
   function agregarCita(){
     const t = document.getElementById('citaTexto').value.trim();
     if (!t) return;
+    const n = norm(t);
+    const aviso = document.getElementById('citaAlarma');
+    if (CRISIS.some(w=>n.includes(w))) {
+      aviso.innerHTML = '<div class="item" style="border:2.5px solid #c62828;background:#fdecea"><h4 style="color:#c62828">🚨 '+T('No estás solo. Hay ayuda ahora mismo.','You are not alone. Help is available right now.')+'</h4><p>'+T('Llama o escribe al <b>988</b> (atención en español, 24 horas). Si estás en peligro inmediato, llama al <b>911</b>.','Call or text <b>988</b> (Spanish available, 24 hours). If you are in immediate danger, call <b>911</b>.')+'</p><a href="tel:988" style="display:block;text-align:center;background:#c62828;color:#fff;font-weight:800;font-size:18px;padding:14px;border-radius:14px;text-decoration:none;margin-top:10px">📞 '+T('Llamar al 988','Call 988')+'</a></div>';
+    } else if (ALARMA.some(w=>n.includes(w))) {
+      aviso.innerHTML = '<div class="item" style="border:2.5px solid #c62828;background:#fdecea"><h4 style="color:#c62828">🚨 '+T('Esto puede ser una emergencia.','This could be an emergency.')+'</h4><p>'+T('Si lo sientes ahora, llama al <b>911</b>. No esperes a tu cita.','If you feel it now, call <b>911</b>. Do not wait for your visit.')+'</p><a href="tel:911" style="display:block;text-align:center;background:#c62828;color:#fff;font-weight:800;font-size:18px;padding:14px;border-radius:14px;text-decoration:none;margin-top:10px">📞 '+T('Llamar al 911','Call 911')+'</a></div>';
+    } else aviso.innerHTML = '';
     const items = store.get('cita', []); items.push(t); store.set('cita', items);
     document.getElementById('citaTexto').value=''; pintarCita();
   }
@@ -673,19 +687,20 @@
        <p style="margin-top:10px"><span class="lbl">${T('Últimos valores','Latest values')}</span><br>${labs.length?labs.slice(0,4).map(h=>(en?LABS[h.tipo].en:LABS[h.tipo].es)+': '+h.v+' '+LABS[h.tipo].u).join('<br>'):T('—','—')}</p></div>`;
   }
 
+  function fechaBonita(f){
+    const d = new Date(f + 'T12:00:00');
+    if (isNaN(d)) return esc(f);
+    return d.toLocaleDateString(en ? 'en-US' : 'es', {day:'numeric', month:'short', year:'numeric'});
+  }
+
   /* ---------- Después de la cita ---------- */
   function pintarPasos(){
-    const pasos = store.get('pasos', null);
-    const lista = pasos ?? [
-      {t:T('Hacerme el análisis A1C','Get my A1C test'), f:'', hecho:false},
-      {t:T('Recoger receta en la farmacia','Pick up prescription at the pharmacy'), f:'', hecho:false}
-    ];
+    const lista = store.get('pasos', []);
     document.getElementById('pasoLista').innerHTML = lista.map((p,i)=>
       `<div class="check"><input type="checkbox" ${p.hecho?'checked':''} onchange="marcarPaso(${i})">
-       <span style="${p.hecho?'text-decoration:line-through;opacity:.6':''}">${esc(p.t)}${p.f?`<span class="fecha">📅 ${esc(p.f)}</span>`:''}</span>
+       <span style="${p.hecho?'text-decoration:line-through;opacity:.6':''}">${esc(p.t)}${p.f?`<span class="fecha">📅 ${fechaBonita(p.f)}</span>`:''}</span>
        <button class="borrar" onclick="borrarPaso(${i})">✕</button></div>`).join('') ||
       '<p>'+T('Sin pasos pendientes. 🎉','No pending steps. 🎉')+'</p>';
-    if (pasos === null) store.set('pasos', lista);
   }
   function agregarPaso(){
     const t = document.getElementById('pasoTexto').value.trim();
@@ -697,7 +712,10 @@
     pintarPasos();
   }
   function marcarPaso(i){ const p = store.get('pasos', []); p[i].hecho = !p[i].hecho; store.set('pasos', p); pintarPasos(); }
-  function borrarPaso(i){ const p = store.get('pasos', []); p.splice(i,1); store.set('pasos', p); pintarPasos(); }
+  function borrarPaso(i){
+    if (!confirm(T('¿Borrar este paso?','Delete this step?'))) return;
+    const p = store.get('pasos', []); p.splice(i,1); store.set('pasos', p); pintarPasos();
+  }
 
   /* ---------- Glosario ---------- */
   const GLOSARIO = [
@@ -715,7 +733,7 @@
     ['Autorización previa','Prior authorization','Permiso que el plan debe dar antes de ciertos servicios o medicamentos.','Approval the plan must give before certain services or medications.'],
     ['Hipertensión','Hypertension','Presión arterial alta de forma constante: 130/80 o más.','Consistently high blood pressure: 130/80 or higher.'],
     ['Colesterol LDL','LDL cholesterol','El colesterol «malo»: el que tapa las arterias. Menos de 100 es lo ideal.','«Bad» cholesterol: the one that clogs arteries. Under 100 is ideal.'],
-    ['Urgencias','Urgent care','Clínica para problemas que no pueden esperar pero no son emergencias.','A clinic for problems that cannot wait but are not emergencies.'],
+    ['Urgent care (clínica de atención inmediata)','Urgent care','Clínica para problemas que no pueden esperar pero no son emergencias.','A clinic for problems that cannot wait but are not emergencies.'],
     ['Telemedicina','Telehealth','Consulta con el doctor por video o teléfono, desde tu casa.','A doctor visit by video or phone, from home.'],
   ];
   function pintarGlosario(filtro){
@@ -733,7 +751,9 @@
       n:document.getElementById('tjNombre').value.trim(),
       a:document.getElementById('tjAlergias').value.trim(),
       c:document.getElementById('tjCond').value.trim(),
-      k:document.getElementById('tjContacto').value.trim()
+      k:document.getElementById('tjContacto').value.trim(),
+      s:document.getElementById('tjSeguro').value.trim(),
+      d:document.getElementById('tjDoctor').value.trim()
     });
     pintarTarjeta();
   }
@@ -747,7 +767,9 @@
       <p style="margin-top:8px"><span class="lbl">${T('Condiciones / Conditions','Conditions / Condiciones')}</span><br>${esc(t.c||'—')}</p>
       <p style="margin-top:8px"><span class="lbl">${T('Medicamentos / Medications','Medications / Medicamentos')}</span><br>${meds.length?meds.map(m=>esc(m.n)).join(' · '):'—'}</p>
       <p style="margin-top:8px"><span class="lbl">${T('Contacto de emergencia / Emergency contact','Emergency contact / Contacto de emergencia')}</span><br>${esc(t.k||'—')}</p>
-      <p style="margin-top:10px;font-size:13px;opacity:.9">${T('Necesito un intérprete en español, por favor.','I need a Spanish interpreter, please.')}</p></div>`;
+      <p style="margin-top:8px"><span class="lbl">${T('Seguro / Insurance','Insurance / Seguro')}</span><br>${esc(t.s||'—')}</p>
+      <p style="margin-top:8px"><span class="lbl">${T('Doctor','Doctor')}</span><br>${esc(t.d||'—')}</p>
+      <p style="margin-top:10px;font-size:14px;font-weight:700">Necesito un intérprete en español, por favor.<br>I need a Spanish interpreter, please.</p></div>`;
   }
 
   /* ---------- Factura ---------- */
@@ -764,9 +786,9 @@
     }
     document.getElementById('fcResultado').innerHTML =
       `<div class="item">
-        <div class="fila"><span>${T('El proveedor cobró','The provider charged')}</span><span>$${cobro.toFixed(2)}</span></div>
-        <div class="fila"><span>${T('Tu plan pagó','Your plan paid')}</span><span>−$${plan.toFixed(2)}</span></div>
-        <div class="fila"><span>${T('Lo que debes tú','What you owe')}</span><span>$${debo.toFixed(2)}</span></div>
+        <div class="fila"><span>${T('El proveedor cobró','The provider charged')}</span><span>$${cobro.toLocaleString('en-US',{minimumFractionDigits:2})}</span></div>
+        <div class="fila"><span>${T('Tu plan pagó','Your plan paid')}</span><span>−$${plan.toLocaleString('en-US',{minimumFractionDigits:2})}</span></div>
+        <div class="fila"><span>${T('Lo que debes tú','What you owe')}</span><span>$${debo.toLocaleString('en-US',{minimumFractionDigits:2})}</span></div>
         ${aviso}
         <p>${T('Si la factura del proveedor te cobra más que esta cantidad, no pagues todavía: compárala con tu EOB.','If the provider bill charges more than this amount, do not pay yet: compare it with your EOB.')}</p>
       </div>`;
@@ -785,7 +807,7 @@
     ];
     if (edad >= 35) lista.push([T('Prueba de diabetes (A1C)','Diabetes test (A1C)'), T('Desde los 35, o antes si hay riesgo.','From age 35, or earlier if at risk.')]);
     if (edad >= 40) lista.push([T('Colesterol y riesgo del corazón','Cholesterol and heart risk'), T('Análisis de sangre periódico.','Periodic blood test.')]);
-    if (edad >= 45) lista.push([T('Cáncer de colon (colonoscopy u otra prueba)','Colon cancer screening'), T('Desde los 45 hasta los 75.','From 45 to 75.')]);
+    if (edad >= 45) lista.push([T('Cáncer de colon (colonoscopía u otra prueba)','Colon cancer screening'), T('Desde los 45 hasta los 75.','From 45 to 75.')]);
     if (sexo === 'f' && edad >= 21 && edad <= 65) lista.push([T('Papanicolaou (Pap)','Pap test'), T('Cada 3 años, o según tu doctor.','Every 3 years, or as your doctor advises.')]);
     if (sexo === 'f' && edad >= 40) lista.push([T('Mamografía','Mammogram'), T('Cada 2 años desde los 40.','Every 2 years from age 40.')]);
     if (edad >= 50) lista.push([T('Vacuna contra la culebrilla (shingles)','Shingles vaccine'), T('Desde los 50, dos dosis.','From age 50, two doses.')]);
