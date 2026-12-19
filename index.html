@@ -99,7 +99,7 @@
       <div class="seccion" data-es="Para ti y tu familia" data-en="For you and your family">Para ti y tu familia</div>
       <div class="grid">
         <button class="card" onclick="go('cuidador')"><div class="ico">👨‍👩‍👧</div><h3 data-es="Modo cuidador" data-en="Caregiver mode">Modo cuidador</h3><p data-es="Acompaña a tus padres: medicamentos, citas y pasos." data-en="Help your parents: medications, visits and steps.">Acompaña a tus padres: medicamentos, citas y pasos.</p></button>
-        <button class="card" onclick="go('whatsapp')"><div class="ico">🎙️</div><h3 data-es="Voz y WhatsApp" data-en="Voice and WhatsApp">Voz y WhatsApp</h3><p data-es="Nota de voz o foto. Te respondemos en audio." data-en="Voice note or photo. We reply by audio.">Nota de voz o foto. Te respondemos en audio.</p></button>
+        <button class="card" onclick="go('whatsapp')"><div class="ico">🎙️</div><h3 data-es="Voz y WhatsApp" data-en="Voice and WhatsApp">Voz y WhatsApp</h3><p data-es="Nota de voz o foto, en tu idioma." data-en="Voice note or photo, in your language.">Nota de voz o foto, en tu idioma.</p></button>
       </div>
 
       <p class="fuente" data-es="Fuentes oficiales: MedlinePlus (NIH), CDC y FDA. Tus datos se guardan solo en tu teléfono." data-en="Official sources: MedlinePlus (NIH), CDC and FDA. Your data stays only on your phone.">Fuentes oficiales: MedlinePlus (NIH), CDC y FDA. Tus datos se guardan solo en tu teléfono.</p>
@@ -122,6 +122,14 @@
           <option value="presionS">Presión sistólica / Systolic BP</option>
           <option value="presionD">Presión diastólica / Diastolic BP</option>
         </select>
+        <div id="labContexto" style="display:none">
+          <label data-es="¿Cuándo te mediste el azúcar?" data-en="When did you measure your blood sugar?">¿Cuándo te mediste el azúcar?</label>
+          <select id="labCuando">
+            <option value="ayunas">En ayunas / Fasting</option>
+            <option value="comida">Después de comer / After eating</option>
+            <option value="azar">Al azar / Random</option>
+          </select>
+        </div>
         <label data-es="Tu valor" data-en="Your value">Tu valor</label>
         <input id="labValor" type="number" inputmode="decimal" placeholder="118">
         <button class="btn" onclick="explicarLab()" data-es="Explicármelo" data-en="Explain it to me">Explicármelo</button>
@@ -314,8 +322,8 @@
     <section id="whatsapp" class="screen">
       <button class="back" onclick="go('home')">← <span data-es="Volver" data-en="Back">Volver</span></button>
       <h2>🎙️ <span data-es="Voz y WhatsApp primero" data-en="Voice and WhatsApp first">Voz y WhatsApp primero</span></h2>
-      <p class="sub" data-es="¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en audio, en tu idioma." data-en="Do not like typing? Send a voice note or photo by WhatsApp and we reply by audio, in your language.">¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en audio, en tu idioma.</p>
-      <div class="item"><h4 data-es="Así funciona" data-en="How it works">Así funciona</h4><p data-es="1. Toca un botón de abajo y se abre tu WhatsApp.<br>2. Manda una <b>nota de voz</b> con tu pregunta o una <b>foto</b> de tu resultado, tu receta o tu factura.<br>3. Te respondemos en tu idioma, con audio claro y letra grande.<br>4. Si es algo urgente, llama al <b>911</b> o a tu doctor — WhatsApp no es para emergencias." data-en="1. Tap a button below and your WhatsApp opens.<br>2. Send a <b>voice note</b> with your question or a <b>photo</b> of your result, prescription or bill.<br>3. We reply in your language, with clear audio and large text.<br>4. If it is urgent, call <b>911</b> or your doctor — WhatsApp is not for emergencies.">1. Toca un botón de abajo y se abre tu WhatsApp.<br>2. Manda una <b>nota de voz</b> con tu pregunta o una <b>foto</b> de tu resultado, tu receta o tu factura.<br>3. Te respondemos en tu idioma, con audio claro y letra grande.<br>4. Si es algo urgente, llama al <b>911</b> o a tu doctor — WhatsApp no es para emergencias.</p></div>
+      <p class="sub" data-es="¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en tu idioma." data-en="Do not like typing? Send a voice note or photo by WhatsApp and we reply in your language.">¿No te gusta escribir? Manda una nota de voz o una foto por WhatsApp y te respondemos en tu idioma.</p>
+      <div class="item"><h4 data-es="Así funciona" data-en="How it works">Así funciona</h4><p data-es="1. Toca un botón de abajo y se abre tu WhatsApp.<br>2. Manda una <b>nota de voz</b> con tu pregunta o una <b>foto</b> de tu resultado, tu receta o tu factura.<br>3. Te respondemos en tu idioma. Solo compartes lo que tú decidas enviar.<br>4. Si es algo urgente, llama al <b>911</b> o a tu doctor — WhatsApp no es para emergencias." data-en="1. Tap a button below and your WhatsApp opens.<br>2. Send a <b>voice note</b> with your question or a <b>photo</b> of your result, prescription or bill.<br>3. We reply in your language. You only share what you choose to send.<br>4. If it is urgent, call <b>911</b> or your doctor — WhatsApp is not for emergencies.">1. Toca un botón de abajo y se abre tu WhatsApp.<br>2. Manda una <b>nota de voz</b> con tu pregunta o una <b>foto</b> de tu resultado, tu receta o tu factura.<br>3. Te respondemos en tu idioma. Solo compartes lo que tú decidas enviar.<br>4. Si es algo urgente, llama al <b>911</b> o a tu doctor — WhatsApp no es para emergencias.</p></div>
       <button class="btn wa" onclick="abrirWhatsApp('general')" data-es="💬 Preguntar por WhatsApp" data-en="💬 Ask on WhatsApp">💬 Preguntar por WhatsApp</button>
       <button class="btn suave" onclick="abrirWhatsApp('medicamento')" data-es="💊 Pregunta sobre un medicamento" data-en="💊 Question about a medication">💊 Pregunta sobre un medicamento</button>
       <button class="btn suave" onclick="abrirWhatsApp('laboratorio')" data-es="🧪 Pregunta sobre mis laboratorios" data-en="🧪 Question about my lab results">🧪 Pregunta sobre mis laboratorios</button>
@@ -324,7 +332,8 @@
       <p class="fuente" data-es="Al tocar un botón se abre WhatsApp con el mensaje ya escrito; tú decides si lo envías. Tus datos de salud no se venden ni se comparten con anunciantes." data-en="Tapping a button opens WhatsApp with the message already written; you decide whether to send it. Your health data is never sold or shared with advertisers.">Al tocar un botón se abre WhatsApp con el mensaje ya escrito; tú decides si lo envías. Tus datos de salud no se venden ni se comparten con anunciantes.</p>
     </section>
   </main>
-  <footer data-es="Salud Clara v8 · Educación en salud, no diagnóstico · Emergencias: 911" data-en="Salud Clara v8 · Health education, not diagnosis · Emergencies: 911">Salud Clara v8 · Educación en salud, no diagnóstico · Emergencias: 911</footer>
+  <a href="tel:911" style="position:fixed;bottom:52px;right:calc(50% - 205px);z-index:50;background:#c62828;color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">🚨 911</a>
+  <footer data-es="Salud Clara v9 · Educación en salud, no diagnóstico · Emergencias: 911" data-en="Salud Clara v9 · Health education, not diagnosis · Emergencies: 911">Salud Clara v9 · Educación en salud, no diagnóstico · Emergencias: 911</footer>
 </div>
 <script>
   let en = false;
@@ -406,18 +415,61 @@
     for (const [lim, niv] of LABS[tipo].rangos) if (v < lim) return niv;
     return 'muyalto';
   }
+  document.getElementById('labTipo').addEventListener('change', function(){
+    document.getElementById('labContexto').style.display = this.value==='glucosa' ? 'block' : 'none';
+  });
+  document.getElementById('labContexto').style.display = 'block';
+
+  const PLAUSIBLE = {glucosa:[20,900], a1c:[3,20], colesterol:[50,600], ldl:[10,400], hdl:[5,150], trig:[20,2000], presionS:[50,300], presionD:[30,200]};
+  function zonaRoja(tipo, v){
+    // Textos según revisión v8 (CDC, MedlinePlus, American Heart Association). Adultos.
+    const plan = T('Si tu doctor te dio un plan para esto, sigue ese plan.','If your doctor gave you a plan for this, follow that plan.');
+    const boton = '<a href="tel:911" style="display:block;text-align:center;background:#c62828;color:#fff;font-weight:800;font-size:19px;padding:15px;border-radius:14px;text-decoration:none;margin-top:12px">📞 '+T('Llamar al 911','Call 911')+'</a>';
+    const caja = (titulo, texto) => '<div class="item" style="border:2.5px solid #c62828;background:#fdecea"><h4 style="color:#c62828;font-size:18px">🚨 '+titulo+'</h4><p>'+texto+'</p><p><b>'+plan+'</b></p>'+boton+'</div>';
+    if (tipo==='glucosa' && v < 54) return caja(
+      T('Tu azúcar está muy baja. Esto necesita atención ahora.','Your blood sugar is very low. This needs attention now.'),
+      T('Si puedes tragar, toma azúcar rápida ya: por ejemplo, medio vaso de jugo o 4 tabletas de glucosa. Espera 15 minutos y mide otra vez (regla 15-15 del CDC). <b>Llama al 911</b> si hay confusión, desmayo, convulsiones, o si no mejora después de comer azúcar. No manejes.','If you can swallow, take fast sugar now: for example, half a glass of juice or 4 glucose tablets. Wait 15 minutes and measure again (CDC 15-15 rule). <b>Call 911</b> if there is confusion, fainting, seizures, or if it does not improve after sugar. Do not drive.'));
+    if (tipo==='glucosa' && v < 70) return caja(
+      T('Tu azúcar está baja.','Your blood sugar is low.'),
+      T('Puede dar temblor, sudor, hambre o confusión. Sigue la regla 15-15: come o bebe 15 gramos de azúcar rápida, espera 15 minutos y vuelve a medir. Si sigue baja, repite. Si no mejoras, llama al 911. Cuéntaselo a tu doctor: si te pasa seguido, tal vez haya que revisar tu tratamiento. No cambies tus medicinas por tu cuenta.','It can cause shakiness, sweating, hunger or confusion. Follow the 15-15 rule: eat or drink 15 grams of fast sugar, wait 15 minutes and measure again. If still low, repeat. If you do not improve, call 911. Tell your doctor: if this happens often, your treatment may need review. Do not change your medicines on your own.'));
+    if (tipo==='glucosa' && v >= 300) return caja(
+      T('Tu azúcar está muy alta. Llama hoy a tu doctor.','Your blood sugar is very high. Call your doctor today.'),
+      T('<b>Llama al 911</b> si además tienes vómito, mucha sed con confusión, respiración rápida, mucho sueño o dolor de estómago fuerte.','<b>Call 911</b> if you also have vomiting, extreme thirst with confusion, fast breathing, severe sleepiness or strong stomach pain.'));
+    if (tipo==='glucosa' && v >= 240) return caja(
+      T('Tu azúcar está alta. Es serio y hay que bajarla.','Your blood sugar is high. It is serious and needs to come down.'),
+      T('Sigue el plan de tu doctor o llámalo hoy. <b>Llama al 911</b> si tienes vómito, confusión, respiración rápida o dolor de estómago fuerte.','Follow your doctor\u2019s plan or call them today. <b>Call 911</b> if you have vomiting, confusion, fast breathing or strong stomach pain.'));
+    if ((tipo==='presionS' && v >= 180) || (tipo==='presionD' && v >= 120)) return caja(
+      T('Tu presión está muy alta.','Your blood pressure is very high.'),
+      T('Siéntate, descansa un minuto y mídela otra vez. <b>Llama al 911</b> si sigue así de alta y tienes dolor de pecho, falta de aire, dolor de espalda, debilidad o adormecimiento, cambios en la vista o dificultad para hablar. Si no tienes síntomas, llama a tu doctor hoy mismo. No esperes a la próxima cita.','Sit down, rest one minute and measure again. <b>Call 911</b> if it stays this high and you have chest pain, shortness of breath, back pain, weakness or numbness, vision changes or trouble speaking. If you have no symptoms, call your doctor today. Do not wait for the next visit.'));
+    return '';
+  }
   function explicarLab(){
     const tipo = document.getElementById('labTipo').value;
     const v = parseFloat(document.getElementById('labValor').value);
     const out = document.getElementById('labResultado');
     if (isNaN(v)) { out.innerHTML = '<div class="item"><p>'+T('Escribe tu valor para explicártelo.','Enter your value so we can explain it.')+'</p></div>'; return; }
+    const [min, max] = PLAUSIBLE[tipo];
+    if (v < min || v > max) {
+      out.innerHTML = '<div class="item" style="border-color:#e65100"><h4>⚠️ '+T('Revisa ese número','Check that number')+'</h4><p>'+
+        T('Ese valor parece un error de escritura. Míralo otra vez en tu resultado y escríbelo de nuevo. Si de verdad es ese número, llama hoy a tu doctor.','That value looks like a typing error. Look at your result again and re-enter it. If that really is the number, call your doctor today.')+'</p></div>';
+      return;
+    }
     const L = LABS[tipo], niv = nivelLab(tipo, v);
     const clase = niv==='ok' ? 'ok' : (niv==='bajo' ? 'bajo' : 'alto');
     const etiqueta = {ok:T('EN RANGO','IN RANGE'), alto:T('UN POCO ALTO','A BIT HIGH'), muyalto:T('ALTO','HIGH'), bajo:T('BAJO','LOW')}[niv];
-    out.innerHTML = `<div class="item"><div class="top"><h4>${en?L.en:L.es}</h4><span class="valor ${clase}">${v} ${L.u}</span></div>
+    let exp = en?L.exp[niv][1]:L.exp[niv][0];
+    let preg = en?L.preg[1]:L.preg[0];
+    if (tipo==='glucosa') {
+      const cuando = document.getElementById('labCuando').value;
+      if (v < 70) preg = T('¿Por qué me baja el azúcar y qué hago cuando pasa? ¿Hay que revisar mis medicinas?','Why does my sugar go low and what should I do when it happens? Should my medicines be reviewed?');
+      if (cuando!=='ayunas' && v >= 70 && v < 240) {
+        exp = T('Ojo: este valor no fue en ayunas, así que los rangos de ayunas no aplican igual. Después de comer, el azúcar sube normalmente; en general se busca menos de 180 dos horas después de comer. Tu doctor te dirá tu meta según tu caso.','Note: this was not a fasting value, so fasting ranges do not apply the same way. After eating, sugar normally rises; in general, under 180 two hours after eating is the goal. Your doctor will tell you your target.');
+      }
+    }
+    out.innerHTML = zonaRoja(tipo, v) + `<div class="item"><div class="top"><h4>${en?L.en:L.es}</h4><span class="valor ${clase}">${v} ${L.u}</span></div>
       <span class="tag ${clase}">${etiqueta}</span>
-      <p>${en?L.exp[niv][1]:L.exp[niv][0]}</p>
-      <p><b>${T('Pregúntale a tu doctor:','Ask your doctor:')}</b> «${en?L.preg[1]:L.preg[0]}»</p></div>`;
+      <p>${exp}</p>
+      <p><b>${T('Pregúntale a tu doctor:','Ask your doctor:')}</b> «${preg}»</p></div>`;
     const hist = store.get('labs', []);
     hist.unshift({tipo, v, fecha:new Date().toLocaleDateString()});
     store.set('labs', hist.slice(0,10));
